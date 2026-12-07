@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a reproducible defect in DeviceForge
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include serial numbers, IMEI, tokens, private keys, or personal data.
+        For security vulnerabilities, use private vulnerability reporting instead of this form.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What failed, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Run `deviceforge ...`
+        2. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DeviceForge version / commit
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device model and mode (if relevant)
+      description: Sanitized. Do not include serial numbers or IMEI.
+  - type: textarea
+    id: output
+    attributes:
+      label: Sanitized output
+      render: text
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I have removed serial numbers, IMEI, tokens, and personal data.
+          required: true
+        - label: This is not a request to bypass FRP, Activation Lock, IMEI protections, or licenses.
+          required: true

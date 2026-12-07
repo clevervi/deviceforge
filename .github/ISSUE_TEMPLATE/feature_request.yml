@@ -1,0 +1,55 @@
+name: Feature request
+description: Propose a scoped, verifiable capability
+title: "feat: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Protocol additions require an ADR, tests, and a hardware validation plan.
+        FRP/Activation Lock bypass, IMEI modification, and license circumvention are out of scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What legitimate diagnostic or maintenance need does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed scope
+      description: Include what is explicitly out of scope.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Discovery / database
+        - ADB
+        - Fastboot
+        - MediaTek
+        - Qualcomm
+        - Samsung
+        - Apple
+        - CLI / diagnostics
+        - Security / CI
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation plan
+      description: How can this be tested without hardware, and what hardware is required later?
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: This request is for owned or explicitly authorized devices.
+          required: true
+        - label: This request does not involve anti-theft, IMEI, or license circumvention.
+          required: true

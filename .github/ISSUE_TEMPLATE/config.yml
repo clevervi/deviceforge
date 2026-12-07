@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/clevervi/deviceforge/security/advisories/new
+    about: Use private vulnerability reporting. Do not open a public issue.
+  - name: Read the validation matrix
+    url: https://github.com/clevervi/deviceforge/blob/main/docs/validation-matrix.md
+    about: Check what is implemented, simulated, and pending hardware validation.
