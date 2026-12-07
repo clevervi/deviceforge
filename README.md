@@ -314,6 +314,7 @@ Detailed acceptance criteria: [docs/roadmap.md](docs/roadmap.md).
 - [Security policy](SECURITY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Changelog](CHANGELOG.md)
+- [Progress report 0.1.0 (Spanish)](docs/reports/2026-12-07-v0.1.0.md)
 
 ---
 
