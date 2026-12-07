@@ -70,13 +70,15 @@ Next: research spike only if a hardware validation plan and security review are 
 
 ## Phase 5 — Quality and hardware
 
-Status: **Automated quality complete; hardware pending**
+Status: **Automated quality complete; first read-only hardware lane validated**
 
 - Unit, integration, protocol simulation, discovery, error/disconnection, compatibility, security,
   and regression tests.
 - CI: fmt, Clippy, tests, release build, audit, license policy.
 - Sanitized evidence report generator (`deviceforge evidence`).
-- Physical validation matrix prepared, not executed.
+- First read-only hardware validation on Infinix X6870: MTP detection, ADB devices/info/shell, and
+  MediaTek preloader detection.
+- Fastboot, BROM handshake, transfer, flash, and erase remain pending.
 
 Acceptance criteria: at least one device per major vendor/protocol validated with sanitized
 evidence; failures documented; no status changes without evidence.
