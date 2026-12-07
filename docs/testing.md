@@ -20,6 +20,7 @@ The project uses three public validation labels:
 | ADB integration | `crates/protocols/adb/tests/wire.rs` | Length-prefixed host protocol, shell v2, sync |
 | Discovery integration | `crates/discovery/tests/detection.rs` | Database, overlays, registry, generic fallback |
 | Security | `crates/security` and `crates/operations` | Destructive confirmation, dry-run ordering |
+| Evidence | `deviceforge-diagnostics` | Identifier redaction and JSON report structure |
 | Compatibility | Database fixtures and matrix tests | Known IDs and interface classes |
 | Regression | Protocol tests for command length, framing, partition validation | Prevent silent protocol changes |
 

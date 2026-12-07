@@ -22,6 +22,7 @@ This document distinguishes implementation, simulation, and physical validation.
 | Firmware header detection and SHA-256 | Implemented | `IMPLEMENTED` (fixtures) | Not applicable |
 | Security policy and confirmation | Implemented | `IMPLEMENTED` (unit tests) | Not applicable |
 | Flash/erase planning and dry-run | Implemented | `IMPLEMENTED` (unit tests) | Not applicable |
+| Sanitized evidence report | Implemented | `IMPLEMENTED` (redaction test + host smoke) | Not applicable |
 | ADB local-server client | Implemented | `SIMULATED` (fake ADB server) | `HARDWARE_PENDING` |
 | ADB network connect/disconnect | Implemented | `SIMULATED` (fake ADB server) | `HARDWARE_PENDING` |
 | ADB shell v2 stdout/stderr/exit code | Implemented | `SIMULATED` (fake server frames) | `HARDWARE_PENDING` |

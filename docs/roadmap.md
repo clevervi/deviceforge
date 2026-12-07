@@ -75,6 +75,7 @@ Status: **Automated quality complete; hardware pending**
 - Unit, integration, protocol simulation, discovery, error/disconnection, compatibility, security,
   and regression tests.
 - CI: fmt, Clippy, tests, release build, audit, license policy.
+- Sanitized evidence report generator (`deviceforge evidence`).
 - Physical validation matrix prepared, not executed.
 
 Acceptance criteria: at least one device per major vendor/protocol validated with sanitized

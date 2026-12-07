@@ -3,6 +3,15 @@
 All notable changes to DeviceForge are documented here. The format follows Keep a Changelog and
 the project uses Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+
+- `deviceforge evidence` for sanitized hardware-validation reports (USB/ADB state, protocol
+  claims, redacted serial numbers).
+- DeviceForge Decision Records (DFDRs) replace the generic ADR nomenclature; the decision log
+  now lives in `docs/decisions/`.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

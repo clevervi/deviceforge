@@ -48,6 +48,7 @@ Read [SECURITY.md](SECURITY.md) before reporting a vulnerability.
 | Protocol probing | `IMPLEMENTED` | Fastboot, ADB, MediaTek BROM/preloader, Qualcomm EDL, Samsung Download, Apple DFU/recovery |
 | Firmware inspection | `IMPLEMENTED` | Header detection plus streaming SHA-256; no hardware required |
 | Operation security policy | `IMPLEMENTED` | Risk classes, confirmation tokens, dry-run, non-interactive refusal |
+| Sanitized evidence reports | `IMPLEMENTED` | USB/ADB state, protocol claims, redacted identifiers |
 | ADB | `SIMULATED` | Local server integration, shell v2, push/pull; fake-server tests |
 | Fastboot | `SIMULATED` | Native framing, streaming download, flash/erase/reboot/OEM; mock-transport tests |
 | MediaTek BROM | `SIMULATED` | Detection and `0xa0 -> 0x5a` handshake only; **no Download Agent upload** |
@@ -141,6 +142,7 @@ Windows PowerShell equivalents and more details: [docs/building.md](docs/buildin
 deviceforge detect
 deviceforge protocols
 deviceforge doctor
+deviceforge evidence --output evidence.json
 deviceforge --json detect
 ```
 
@@ -308,6 +310,7 @@ Detailed acceptance criteria: [docs/roadmap.md](docs/roadmap.md).
 - [Validation matrix](docs/validation-matrix.md)
 - [Compatibility matrix](docs/compatibility-matrix.md)
 - [Testing strategy](docs/testing.md)
+- [Hardware evidence reports](docs/evidence.md)
 - [Building and installation](docs/building.md)
 - [GitHub publishing](docs/github-publishing.md)
 - [Contributing](CONTRIBUTING.md)

@@ -10,7 +10,7 @@ use clap::{Parser, Subcommand};
 use tracing_subscriber::EnvFilter;
 
 use app::App;
-use commands::{adb, db, detect, doctor, edl, fastboot, firmware, mtk, protocols};
+use commands::{adb, db, detect, doctor, edl, evidence, fastboot, firmware, mtk, protocols};
 
 #[derive(Debug, Parser)]
 #[command(
@@ -60,6 +60,12 @@ enum Command {
     Protocols,
     /// Check USB access, ADB, database, and permissions
     Doctor,
+    /// Collect a sanitized JSON report for hardware validation
+    Evidence {
+        /// Write the report to a file instead of stdout
+        #[arg(long, value_name = "FILE")]
+        output: Option<PathBuf>,
+    },
     /// Inspect and validate the device database
     Db {
         #[command(subcommand)]
@@ -118,6 +124,7 @@ fn run(cli: Cli) -> Result<()> {
         Command::Detect => detect::run(&app),
         Command::Protocols => protocols::run(&app),
         Command::Doctor => doctor::run(&app),
+        Command::Evidence { output } => evidence::run(&app, output),
         Command::Db { command } => db::run(&app, command),
         Command::Adb { command } => adb::run(&app, command),
         Command::Fastboot { command } => fastboot::run(&app, command),

@@ -3,6 +3,7 @@ pub mod db;
 pub mod detect;
 pub mod doctor;
 pub mod edl;
+pub mod evidence;
 pub mod fastboot;
 pub mod firmware;
 pub mod mtk;

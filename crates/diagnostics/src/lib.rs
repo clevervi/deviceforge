@@ -6,10 +6,13 @@
 use std::collections::HashMap;
 use std::fs;
 use std::path::Path;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use deviceforge_adb::{AdbClient, AdbDevice};
-use deviceforge_core::Result;
-use deviceforge_discovery::{DbStats, DeviceDatabase, Severity};
+use deviceforge_core::{ProbeMatch, Result, ServiceMode};
+use deviceforge_discovery::{
+    default_registry, discover, DbStats, DeviceDatabase, DeviceMatch, Severity,
+};
 use serde::Serialize;
 
 #[derive(Debug, Clone, Serialize)]
@@ -70,6 +73,154 @@ pub fn doctor(database: &DeviceDatabase, config_dir: &Path) -> SystemReport {
         config_dir: config_dir.display().to_string(),
         config_writable: can_write(config_dir),
     }
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct EvidenceReport {
+    pub schema_version: u32,
+    pub tool_version: &'static str,
+    pub generated_at_unix: u64,
+    pub host: HostEvidence,
+    pub database: DbStats,
+    pub protocols: Vec<ProtocolEvidence>,
+    pub usb_devices: Vec<UsbEvidence>,
+    pub adb: AdbEvidence,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct HostEvidence {
+    pub os: &'static str,
+    pub arch: &'static str,
+    pub config_writable: bool,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct ProtocolEvidence {
+    pub id: &'static str,
+    pub name: &'static str,
+    pub support: String,
+    pub validation: String,
+    pub capabilities: Vec<&'static str>,
+    pub limitations: &'static [&'static str],
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct UsbEvidence {
+    pub location: String,
+    pub vendor_id: u16,
+    pub product_id: u16,
+    pub manufacturer: Option<String>,
+    pub product: Option<String>,
+    pub modes: Vec<ServiceMode>,
+    pub profile: Option<DeviceMatch>,
+    pub protocols: Vec<ProbeMatch>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct AdbEvidence {
+    pub version: Option<u32>,
+    pub error: Option<String>,
+    pub devices: Vec<AdbDeviceEvidence>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct AdbDeviceEvidence {
+    pub serial: String,
+    pub state: String,
+    pub model: Option<String>,
+    pub product: Option<String>,
+    pub device: Option<String>,
+    pub transport_id: Option<String>,
+}
+
+/// Builds a JSON-ready report for a hardware validation issue.
+///
+/// The report intentionally omits USB/ADB serial numbers, IMEI, account data,
+/// and the local configuration path. It includes only host capability, phone
+/// models/modes relevant to DeviceForge, protocol claims, and ADB state.
+pub fn collect_evidence(database: &DeviceDatabase, config_dir: &Path) -> Result<EvidenceReport> {
+    let devices = deviceforge_transports::scan()?;
+    let registry = default_registry();
+    let discovered = discover(database, &registry, devices);
+
+    let usb_devices = discovered
+        .into_iter()
+        .filter(|device| device.profile.is_some() || !device.protocols.is_empty())
+        .map(|device| UsbEvidence {
+            location: device.usb.location(),
+            vendor_id: device.usb.vendor_id,
+            product_id: device.usb.product_id,
+            manufacturer: device.usb.manufacturer,
+            product: device.usb.product,
+            modes: device.modes,
+            profile: device.profile,
+            protocols: device.protocols,
+        })
+        .collect();
+
+    let protocols = registry
+        .metadata()
+        .map(|metadata| ProtocolEvidence {
+            id: metadata.id.as_str(),
+            name: metadata.name,
+            support: metadata.support.to_string(),
+            validation: metadata.validation.to_string(),
+            capabilities: metadata
+                .capabilities
+                .iter()
+                .map(|capability| capability.label())
+                .collect(),
+            limitations: metadata.limitations,
+        })
+        .collect();
+
+    let (adb_version, adb_devices, adb_error) = match AdbClient::connect() {
+        Ok(client) => {
+            let version = client.version().ok();
+            match client.devices() {
+                Ok(devices) => (version, devices, None),
+                Err(error) => (version, Vec::new(), Some(error.to_string())),
+            }
+        }
+        Err(error) => (None, Vec::new(), Some(error.to_string())),
+    };
+
+    Ok(EvidenceReport {
+        schema_version: 1,
+        tool_version: env!("CARGO_PKG_VERSION"),
+        generated_at_unix: SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_secs(),
+        host: HostEvidence {
+            os: std::env::consts::OS,
+            arch: std::env::consts::ARCH,
+            config_writable: can_write(config_dir),
+        },
+        database: database.stats(),
+        protocols,
+        usb_devices,
+        adb: AdbEvidence {
+            version: adb_version,
+            error: adb_error,
+            devices: redact_adb_devices(adb_devices),
+        },
+    })
+}
+
+fn redact_adb_devices(devices: Vec<AdbDevice>) -> Vec<AdbDeviceEvidence> {
+    devices
+        .into_iter()
+        .enumerate()
+        .map(|(index, device)| AdbDeviceEvidence {
+            serial: format!("<redacted-{}>", index + 1),
+            state: device.state,
+            model: device.model,
+            product: device.product,
+            device: device.device,
+            transport_id: device.transport_id,
+        })
+        .collect()
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -180,6 +331,22 @@ mod tests {
         assert_eq!(properties["ro.product.manufacturer"], "Google");
         assert_eq!(properties["ro.product.model"], "Pixel 7");
         assert_eq!(properties.len(), 3);
+    }
+
+    #[test]
+    fn redacts_adb_serial_numbers() {
+        let redacted = redact_adb_devices(vec![AdbDevice {
+            serial: "R58M123ABC".into(),
+            state: "device".into(),
+            product: Some("beyond1".into()),
+            model: Some("SM_G973F".into()),
+            device: Some("beyond1".into()),
+            transport_id: Some("3".into()),
+        }]);
+
+        assert_eq!(redacted.len(), 1);
+        assert_eq!(redacted[0].serial, "<redacted-1>");
+        assert_eq!(redacted[0].model.as_deref(), Some("SM_G973F"));
     }
 
     #[test]
