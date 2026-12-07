@@ -253,6 +253,12 @@ impl DeviceDatabase {
         if !device.is_mtp() {
             return None;
         }
+        // Apple PTP is not an Android MTP candidate. Apple support is limited
+        // to DFU/recovery detection; presenting an iPhone as Android would be
+        // misleading.
+        if device.vendor_id == 0x05ac {
+            return None;
+        }
         let vendor_name = self.mobile_vendor_name(device.vendor_id)?;
         Some(DeviceMatch {
             vendor_id: "generic-mtp".into(),
@@ -617,6 +623,9 @@ mod tests {
 
         let webcam = device(0x04e8, 0x9999, vec![interface(0x0e, 0x01, 0x00)]);
         assert!(database.mtp_candidate(&webcam).is_none());
+
+        let apple_ptp = device(0x05ac, 0x12a8, vec![interface(0x06, 0x01, 0x01)]);
+        assert!(database.mtp_candidate(&apple_ptp).is_none());
     }
 
     #[test]

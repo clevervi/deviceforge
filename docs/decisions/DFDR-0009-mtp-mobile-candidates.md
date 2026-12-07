@@ -32,6 +32,8 @@ fix must not reopen the host-hardware noise or imply that MTP is an operable mai
 - A phone in MTP mode is visible and explainable instead of silently disappearing.
 - A PTP camera from a vendor that also makes phones could appear as an MTP candidate. It is clearly
   labelled as MTP-only and cannot be operated on, so the failure mode is a harmless guidance card.
+- Apple PTP devices are excluded from this candidate because Apple support is limited to
+  DFU/recovery detection; presenting an iPhone as Android MTP would be misleading.
 - Vendor-specific MTP descriptors that do not use `06/01/01` are not inferred. They remain visible
   only through the advanced raw USB diagnostics until a descriptor is observed and documented.
 - No hardware validation is claimed. The dispatch is covered by a synthetic descriptor test; the
