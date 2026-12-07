@@ -5,9 +5,8 @@ use std::time::Duration;
 use anyhow::{bail, Context, Result};
 use deviceforge_core::ProtocolRegistry;
 use deviceforge_discovery::{default_registry, DeviceDatabase};
-use deviceforge_security::{confirmation_token, Confirmation};
-
 use deviceforge_operations::FlashService;
+use deviceforge_security::{confirmation_token, Confirmation};
 
 pub struct App {
     pub database: DeviceDatabase,
@@ -96,9 +95,32 @@ impl App {
     }
 }
 
+/// Platform-native configuration directory without a path-helper dependency.
 #[must_use]
 pub fn config_dir() -> PathBuf {
-    dirs::config_dir()
-        .unwrap_or_else(|| PathBuf::from(".config"))
-        .join("deviceforge")
+    #[cfg(target_os = "windows")]
+    {
+        std::env::var_os("APPDATA")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| PathBuf::from("."))
+            .join("deviceforge")
+    }
+    #[cfg(target_os = "macos")]
+    {
+        std::env::var_os("HOME")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| PathBuf::from("."))
+            .join("Library/Application Support/deviceforge")
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    {
+        if let Some(path) = std::env::var_os("XDG_CONFIG_HOME") {
+            PathBuf::from(path).join("deviceforge")
+        } else {
+            std::env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("."))
+                .join(".config/deviceforge")
+        }
+    }
 }

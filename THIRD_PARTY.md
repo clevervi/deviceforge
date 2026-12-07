@@ -16,8 +16,10 @@ The authoritative list is `Cargo.lock`; the direct dependency groups are:
 | `tracing`, `tracing-subscriber` | Diagnostics | MIT |
 | `sha2` | SHA-256 | MIT OR Apache-2.0 |
 | `hex` | Hex encoding | MIT OR Apache-2.0 |
-| `dirs` | Configuration paths | MIT OR Apache-2.0 |
 | `tempfile` | Test fixtures only | MIT OR Apache-2.0 |
+
+Configuration directories are resolved with the Rust standard library and platform environment
+variables, so no path-helper dependency is linked.
 
 `cargo-deny` enforces the allowlist. CI runs `cargo audit` for advisories.
 

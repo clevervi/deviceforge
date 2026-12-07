@@ -125,8 +125,10 @@ Current direct dependency groups:
 | USB | `nusb` |
 | Crypto/hash | `sha2`, `hex` |
 | Errors/logging | `thiserror`, `tracing` |
-| Paths | `dirs` |
 | Tests | `tempfile` |
+
+Configuration paths are resolved from `APPDATA`, `XDG_CONFIG_HOME`, or `HOME` with the standard
+library; no path-helper crate is required.
 
 ## Risks
 

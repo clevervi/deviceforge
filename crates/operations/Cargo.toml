@@ -10,9 +10,9 @@ repository.workspace = true
 
 [dependencies]
 serde.workspace = true
-deviceforge-core = { path = "../core" }
-deviceforge-fastboot = { path = "../protocols/fastboot" }
-deviceforge-security = { path = "../security" }
+deviceforge-core = { version = "0.1.0", path = "../core" }
+deviceforge-fastboot = { version = "0.1.0", path = "../protocols/fastboot" }
+deviceforge-security = { version = "0.1.0", path = "../security" }
 
 [dev-dependencies]
 tempfile.workspace = true

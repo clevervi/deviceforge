@@ -10,10 +10,10 @@ repository.workspace = true
 
 [dependencies]
 serde.workspace = true
-deviceforge-core = { path = "../../core" }
+deviceforge-core = { version = "0.1.0", path = "../../core" }
 
 [dev-dependencies]
-deviceforge-testing = { path = "../../testing" }
+deviceforge-testing = { version = "0.1.0", path = "../../testing" }
 tempfile.workspace = true
 
 [lints]

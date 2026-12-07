@@ -16,19 +16,18 @@ path = "src/main.rs"
 [dependencies]
 anyhow.workspace = true
 clap.workspace = true
-dirs.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tracing-subscriber.workspace = true
-deviceforge-core = { path = "../core" }
-deviceforge-discovery = { path = "../discovery" }
-deviceforge-diagnostics = { path = "../diagnostics" }
-deviceforge-operations = { path = "../operations" }
-deviceforge-security = { path = "../security" }
-deviceforge-adb = { path = "../protocols/adb" }
-deviceforge-fastboot = { path = "../protocols/fastboot" }
-deviceforge-mtk = { path = "../protocols/mtk" }
-deviceforge-qualcomm = { path = "../protocols/qualcomm" }
+deviceforge-core = { version = "0.1.0", path = "../core" }
+deviceforge-discovery = { version = "0.1.0", path = "../discovery" }
+deviceforge-diagnostics = { version = "0.1.0", path = "../diagnostics" }
+deviceforge-operations = { version = "0.1.0", path = "../operations" }
+deviceforge-security = { version = "0.1.0", path = "../security" }
+deviceforge-adb = { version = "0.1.0", path = "../protocols/adb" }
+deviceforge-fastboot = { version = "0.1.0", path = "../protocols/fastboot" }
+deviceforge-mtk = { version = "0.1.0", path = "../protocols/mtk" }
+deviceforge-qualcomm = { version = "0.1.0", path = "../protocols/qualcomm" }
 
 [lints]
 workspace = true

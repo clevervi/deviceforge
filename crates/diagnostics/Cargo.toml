@@ -10,10 +10,10 @@ repository.workspace = true
 
 [dependencies]
 serde.workspace = true
-deviceforge-core = { path = "../core" }
-deviceforge-transports = { path = "../transports" }
-deviceforge-discovery = { path = "../discovery" }
-deviceforge-adb = { path = "../protocols/adb" }
+deviceforge-core = { version = "0.1.0", path = "../core" }
+deviceforge-transports = { version = "0.1.0", path = "../transports" }
+deviceforge-discovery = { version = "0.1.0", path = "../discovery" }
+deviceforge-adb = { version = "0.1.0", path = "../protocols/adb" }
 
 [lints]
 workspace = true

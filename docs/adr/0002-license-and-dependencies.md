@@ -18,8 +18,9 @@ libusb). Linking or copying those implementations would constrain the project's 
 - Enforce an allowlist with `cargo-deny`.
 - Keep `Cargo.lock` in the repository for the binary.
 
-Allowed licenses include MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, and Unicode-3.0.
-GPL, AGPL, SSPL, and unknown licenses are denied unless a new ADR explicitly approves an exception.
+Allowed licenses include MIT, Apache-2.0 (with the LLVM exception where required), and
+Unicode-3.0. GPL, AGPL, SSPL, MPL, and unknown licenses are denied unless a new ADR explicitly
+approves an exception.
 
 ## Consequences
 

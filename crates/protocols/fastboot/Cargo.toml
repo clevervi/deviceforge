@@ -11,11 +11,11 @@ repository.workspace = true
 [dependencies]
 serde.workspace = true
 tracing.workspace = true
-deviceforge-core = { path = "../../core" }
-deviceforge-transports = { path = "../../transports" }
+deviceforge-core = { version = "0.1.0", path = "../../core" }
+deviceforge-transports = { version = "0.1.0", path = "../../transports" }
 
 [dev-dependencies]
-deviceforge-testing = { path = "../../testing" }
+deviceforge-testing = { version = "0.1.0", path = "../../testing" }
 
 [lints]
 workspace = true

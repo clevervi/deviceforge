@@ -11,7 +11,7 @@ repository.workspace = true
 [dependencies]
 nusb.workspace = true
 serde.workspace = true
-deviceforge-core = { path = "../core" }
+deviceforge-core = { version = "0.1.0", path = "../core" }
 
 [lints]
 workspace = true

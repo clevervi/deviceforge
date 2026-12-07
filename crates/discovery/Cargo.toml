@@ -11,17 +11,17 @@ repository.workspace = true
 [dependencies]
 serde.workspace = true
 toml.workspace = true
-deviceforge-core = { path = "../core" }
-deviceforge-transports = { path = "../transports" }
-deviceforge-adb = { path = "../protocols/adb" }
-deviceforge-fastboot = { path = "../protocols/fastboot" }
-deviceforge-mtk = { path = "../protocols/mtk" }
-deviceforge-qualcomm = { path = "../protocols/qualcomm" }
-deviceforge-samsung = { path = "../protocols/samsung" }
-deviceforge-apple = { path = "../protocols/apple" }
+deviceforge-core = { version = "0.1.0", path = "../core" }
+deviceforge-transports = { version = "0.1.0", path = "../transports" }
+deviceforge-adb = { version = "0.1.0", path = "../protocols/adb" }
+deviceforge-fastboot = { version = "0.1.0", path = "../protocols/fastboot" }
+deviceforge-mtk = { version = "0.1.0", path = "../protocols/mtk" }
+deviceforge-qualcomm = { version = "0.1.0", path = "../protocols/qualcomm" }
+deviceforge-samsung = { version = "0.1.0", path = "../protocols/samsung" }
+deviceforge-apple = { version = "0.1.0", path = "../protocols/apple" }
 
 [dev-dependencies]
-deviceforge-testing = { path = "../testing" }
+deviceforge-testing = { version = "0.1.0", path = "../testing" }
 tempfile.workspace = true
 
 [lints]

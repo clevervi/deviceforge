@@ -9,7 +9,7 @@ authors.workspace = true
 repository.workspace = true
 
 [dependencies]
-deviceforge-core = { path = "../core" }
+deviceforge-core = { version = "0.1.0", path = "../core" }
 
 [lints]
 workspace = true

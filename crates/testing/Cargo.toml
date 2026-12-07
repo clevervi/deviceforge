@@ -10,7 +10,7 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-deviceforge-core = { path = "../core" }
+deviceforge-core = { version = "0.1.0", path = "../core" }
 
 [lints]
 workspace = true

@@ -30,7 +30,6 @@ categories = ["hardware-support", "command-line-utilities", "development-tools"]
 [workspace.dependencies]
 anyhow = "1.0.100"
 clap = { version = "4.5.53", features = ["derive"] }
-dirs = "6.0.0"
 hex = "0.4.3"
 nusb = "0.2.9"
 serde = { version = "1.0.228", features = ["derive"] }
