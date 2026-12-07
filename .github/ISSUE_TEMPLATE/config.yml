@@ -6,3 +6,6 @@ contact_links:
   - name: Read the validation matrix
     url: https://github.com/clevervi/deviceforge/blob/main/docs/validation-matrix.md
     about: Check what is implemented, simulated, and pending hardware validation.
+  - name: Hardware validation program
+    url: https://github.com/clevervi/deviceforge/blob/main/docs/hardware-validation.md
+    about: How to run and submit sanitized physical-device evidence.

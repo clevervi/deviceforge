@@ -43,6 +43,18 @@ cargo deny check
 cargo audit
 ```
 
+## Workflow
+
+`main` is protected. Changes land through an issue and a pull request; direct pushes are disabled.
+
+1. Open or reference an issue for behavior changes.
+2. Branch from `main`: `feat/<scope>`, `fix/<scope>`, `docs/<scope>`, or `chore/<scope>`.
+3. Keep the branch focused and use Conventional Commits.
+4. Open a pull request using the repository template.
+5. Required CI and Security checks must pass; a maintainer reviews and squash-merges.
+
+See [GOVERNANCE.md](GOVERNANCE.md) for decision records, validation policy, and release gates.
+
 ## Conventional Commits
 
 Format:
@@ -99,7 +111,9 @@ Every protocol change needs:
 - an assertion on outgoing framing where it matters.
 
 Hardware validation is separate. Do not change a status to `IMPLEMENTED` or "validated" without
-the evidence rules in [docs/validation-matrix.md](docs/validation-matrix.md).
+the evidence rules in [docs/validation-matrix.md](docs/validation-matrix.md), and submit physical
+runs through the Hardware validation report issue form. The program is described in
+[docs/hardware-validation.md](docs/hardware-validation.md).
 
 ## Security and privacy
 
@@ -112,12 +126,13 @@ the evidence rules in [docs/validation-matrix.md](docs/validation-matrix.md).
 
 - [ ] The change has a focused commit history.
 - [ ] `cargo fmt`, Clippy, and tests pass.
+- [ ] Desktop checks pass when the change touches `apps/desktop`.
 - [ ] New behavior has tests.
 - [ ] Docs or DFDRs are updated.
 - [ ] No unimplemented capability is advertised.
 - [ ] No prohibited functionality is included.
 - [ ] No secrets or personal data are included.
-- [ ] Hardware claims include reproducible evidence, if any.
+- [ ] Hardware claims include reproducible sanitized evidence, if any.
 - [ ] Major dependency updates are discussed in a dedicated issue before merge.
 
 ## License

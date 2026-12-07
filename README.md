@@ -369,6 +369,8 @@ Detailed acceptance criteria: [docs/roadmap.md](docs/roadmap.md).
 - [Compatibility matrix](docs/compatibility-matrix.md)
 - [Desktop application](docs/desktop.md)
 - [Desktop smoke test](docs/desktop-smoke-test.md)
+- [Hardware validation program](docs/hardware-validation.md)
+- [Governance](GOVERNANCE.md)
 - [Testing strategy](docs/testing.md)
 - [Hardware evidence reports](docs/evidence.md)
 - [Building and installation](docs/building.md)

@@ -1,0 +1,102 @@
+name: Hardware validation report
+description: Submit sanitized evidence from a physical device run
+title: "hw: "
+labels: ["hardware-validation", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form only for devices you own or are expressly authorized to service.
+        Do not include serial numbers, IMEI, tokens, private keys, account data, or personal paths.
+        Read [docs/hardware-validation.md](https://github.com/clevervi/deviceforge/blob/main/docs/hardware-validation.md) first.
+  - type: dropdown
+    id: lane
+    attributes:
+      label: Validation lane
+      options:
+        - Discovery / MTP candidate
+        - ADB
+        - Fastboot
+        - MediaTek BROM
+        - Qualcomm EDL
+        - Samsung Download detection
+        - Apple DFU/recovery detection
+        - Desktop installer
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Sanitized vendor and model
+      description: For example "Google Pixel 7" or "Samsung SM-G991B".
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Connection mode
+      options:
+        - Android / MTP
+        - Android / ADB
+        - Fastboot
+        - MediaTek BROM
+        - MediaTek preloader
+        - Qualcomm EDL 9008
+        - Samsung Download
+        - Apple DFU
+        - Apple recovery
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host OS and version
+      placeholder: "Windows 11 24H2, Linux 6.12, macOS 15.2"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DeviceForge version or commit
+      placeholder: "v0.1.0 or 0c62cd3"
+    validations:
+      required: true
+  - type: textarea
+    id: procedure
+    attributes:
+      label: Procedure and exact commands
+      description: List the read-only checks first, then any write operation with its confirmation.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Pass
+        - Partial
+        - Fail
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Sanitized output
+      description: Paste text output and/or the reviewed evidence JSON. Remove serials, IMEI, keys, and personal paths.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I own this device or have explicit authorization to service it.
+          required: true
+        - label: I removed serial numbers, IMEI, tokens, keys, account data, and personal paths.
+          required: true
+        - label: I did not use this run to bypass FRP, Activation Lock, IMEI protection, or licensing.
+          required: true
+        - label: I understand that a maintainer must review the evidence before the matrix changes.
+          required: true
