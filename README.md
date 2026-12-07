@@ -9,9 +9,10 @@ maintenance operations.
 
 > **Status: 0.1.0 + desktop.** Detection, firmware inspection, ADB, fastboot, and the BROM/Sahara
 > negotiation paths are implemented. Protocol behavior is covered by automated tests with
-> simulated transports and a fake ADB server. **No physical-device validation has been performed
-> yet.** Every device-dependent operation is marked `HARDWARE_PENDING` in the
-> [validation matrix](docs/validation-matrix.md).
+> simulated transports and a fake ADB server. A first **read-only** hardware validation was
+> performed on an Infinix X6870: MTP candidate detection, ADB devices/info, ADB shell `getprop`,
+> and MediaTek preloader detection passed. Fastboot, BROM handshake, file transfer, flash, and erase
+> remain `HARDWARE_PENDING` in the [validation matrix](docs/validation-matrix.md).
 >
 > **DeviceForge Desktop** (Tauri 2 + React) is in `apps/desktop/`. It calls the Rust application
 > layer directly, never shells out to the CLI, and uses no sample devices or fake progress.
@@ -48,14 +49,15 @@ Read [SECURITY.md](SECURITY.md) before reporting a vulnerability.
 | Area | Status | Notes |
 |---|---|---|
 | USB discovery and device database | `IMPLEMENTED` | Mobile device model, 28 vendors / 74 rules, overlays, generic interface fallback; host PC hardware excluded |
+| MTP/PTP mobile candidate | `IMPLEMENTED` | Known-vendor MTP detection, detection-only; hardware-validated on Infinix X6870 |
 | Protocol probing | `IMPLEMENTED` | Fastboot, ADB, MediaTek BROM/preloader, Qualcomm EDL, Samsung Download, Apple DFU/recovery |
 | Firmware inspection | `IMPLEMENTED` | Header detection plus streaming SHA-256; no hardware required |
 | Operation security policy | `IMPLEMENTED` | Risk classes, confirmation tokens, dry-run, non-interactive refusal |
 | Sanitized evidence reports | `IMPLEMENTED` | USB/ADB state, protocol claims, redacted identifiers |
 | Desktop GUI | `IMPLEMENTED` | Tauri 2 + React; typed IPC, no sample devices, no fake progress |
-| ADB | `SIMULATED` | Local server integration, shell v2, push/pull; fake-server tests |
+| ADB | `SIMULATED` | Local server integration, shell v2, push/pull; fake-server tests; devices/info/shell partially validated on Infinix X6870 |
 | Fastboot | `SIMULATED` | Native framing, streaming download, flash/erase/reboot/OEM; mock-transport tests |
-| MediaTek BROM | `SIMULATED` | Detection and `0xa0 -> 0x5a` handshake only; **no Download Agent upload** |
+| MediaTek BROM | `SIMULATED` | Detection and `0xa0 -> 0x5a` handshake only; **no Download Agent upload**; preloader detection validated on Infinix X6870 |
 | Qualcomm EDL | `SIMULATED` | Detection, Sahara hello, first request report; **no Firehose programming** |
 | Samsung Download/Odin | `SIMULATED` | Detection only; **no Odin flashing or PIT parsing** |
 | Apple DFU/recovery | `SIMULATED` | Detection only; **no restore or firmware upload** |
@@ -144,7 +146,8 @@ npx tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc
 
 The installer is emitted as an NSIS `.exe` under
 `apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`. The installer is
-per-user and unsigned; signing is a release prerequisite. Hardware validation remains
+per-user and unsigned; signing is a release prerequisite. A first read-only MTP/ADB lane is
+validated on Infinix X6870; fastboot, BROM handshake, transfer, flash, and erase remain
 `HARDWARE_PENDING`.
 
 ## Requirements
@@ -341,8 +344,10 @@ Test layers include unit, integration, simulated protocol, discovery, error/disc
 compatibility, security, and regression tests. See [docs/testing.md](docs/testing.md) and the
 [validation matrix](docs/validation-matrix.md).
 
-A physical validation plan is documented but not executed. Contributions of hardware validation
-results are welcome when accompanied by a reproducible procedure and sanitized logs.
+A first read-only validation was recorded on an Infinix X6870 (MTP detection, ADB devices/info,
+ADB shell `getprop`, MediaTek preloader detection). The remaining lanes are tracked in
+[docs/hardware-validation.md](docs/hardware-validation.md). Contributions of hardware validation
+results are welcome when accompanied by a reproducible procedure and sanitized evidence.
 
 ---
 
@@ -350,8 +355,8 @@ results are welcome when accompanied by a reproducible procedure and sanitized l
 
 - **0.1:** Rust workspace, discovery, ADB, fastboot, BROM/Sahara negotiation, security, CLI, CI.
 - **Desktop:** Tauri 2 + React application, shared application use-case layer, Windows installer.
-- **0.2:** Hardware validation, signed installer, Samsung Odin research spike, MTK Download Agent
-  research spike.
+- **0.2:** Hardware validation (first read-only lane recorded), signed installer, Samsung Odin
+  research spike, MTK Download Agent research spike.
 - **0.3:** Qualcomm Firehose research spike, partition backup, richer compatibility data.
 - **1.0:** Stable public API, plugin boundary, signed releases, broad hardware matrix.
 
@@ -370,6 +375,7 @@ Detailed acceptance criteria: [docs/roadmap.md](docs/roadmap.md).
 - [Desktop application](docs/desktop.md)
 - [Desktop smoke test](docs/desktop-smoke-test.md)
 - [Hardware validation program](docs/hardware-validation.md)
+- [Infinix X6870 validation report](docs/reports/2026-12-07-infinix-note-50s-hardware.md)
 - [Governance](GOVERNANCE.md)
 - [Testing strategy](docs/testing.md)
 - [Hardware evidence reports](docs/evidence.md)
