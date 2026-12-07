@@ -109,7 +109,8 @@ DeviceForge Desktop is the primary interface for end users. It is a native Tauri
 
 - Dashboard with real USB, ADB, database, device, and protocol state. Only devices that match the
   mobile device database or a compiled protocol are shown; PC webcams, hubs, card readers, and
-  Bluetooth adapters are filtered out.
+  Bluetooth adapters are filtered out. Known mobile vendors in MTP/PTP mode appear as
+  detection-only candidates with USB-debugging guidance.
 - Devices and device details with real USB interfaces and masked serials.
 - Operations wizard with file pickers and one-use confirmation tokens for flash/erase.
 - Firmware inspection by drag-and-drop or file picker, with SHA-256 verification.

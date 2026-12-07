@@ -230,6 +230,52 @@ impl DeviceDatabase {
         })
     }
 
+    /// Returns the mobile vendor name for a VID when the database knows it.
+    #[must_use]
+    pub fn mobile_vendor_name(&self, vendor_id: u16) -> Option<&str> {
+        self.vendors.iter().find_map(|vendor| {
+            vendor
+                .devices
+                .iter()
+                .any(|profile| profile.usb.iter().any(|rule| rule.vendor.0 == vendor_id))
+                .then_some(vendor.name.as_str())
+        })
+    }
+
+    /// Conservative MTP/PTP candidate.
+    ///
+    /// Only devices from vendors already present in the mobile database and
+    /// exposing the standard Still Image/PTP interface are candidates. This
+    /// keeps arbitrary cameras and host hardware out. The candidate is
+    /// detection-only; it never implies ADB or fastboot availability.
+    #[must_use]
+    pub fn mtp_candidate(&self, device: &DeviceDescriptor) -> Option<DeviceMatch> {
+        if !device.is_mtp() {
+            return None;
+        }
+        // Apple PTP is not an Android MTP candidate. Apple support is limited
+        // to DFU/recovery detection; presenting an iPhone as Android would be
+        // misleading.
+        if device.vendor_id == 0x05ac {
+            return None;
+        }
+        let vendor_name = self.mobile_vendor_name(device.vendor_id)?;
+        Some(DeviceMatch {
+            vendor_id: "generic-mtp".into(),
+            vendor_name: vendor_name.to_string(),
+            profile_id: "generic-mtp".into(),
+            profile_name: "Generic mobile (MTP)".into(),
+            platform: Some(Platform::Android),
+            chipset: None,
+            modes: vec![ServiceMode::Mtp],
+            confidence: 30,
+            note: Some(
+                "MTP/PTP mode detected; enable USB debugging for ADB and fastboot operations."
+                    .into(),
+            ),
+        })
+    }
+
     #[must_use]
     pub fn validate(&self) -> Vec<ValidationIssue> {
         let mut issues = Vec::new();
@@ -517,7 +563,7 @@ fn parse_hex_u64(value: &str) -> std::result::Result<u64, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use deviceforge_testing::{adb_device, device, fastboot_device};
+    use deviceforge_testing::{adb_device, device, fastboot_device, interface};
 
     #[test]
     fn builtin_database_is_valid() {
@@ -561,6 +607,44 @@ mod tests {
             .is_none());
         let generic = DeviceDatabase::generic_match(&adb).unwrap();
         assert_eq!(generic.profile_id, "generic-adb");
+    }
+
+    #[test]
+    fn mtp_candidate_requires_mobile_vendor_and_ptp_interface() {
+        let database = DeviceDatabase::builtin().unwrap();
+        let mtp = device(0x04e8, 0x9999, vec![interface(0x06, 0x01, 0x01)]);
+        let candidate = database.mtp_candidate(&mtp).expect("known mobile vendor");
+        assert_eq!(candidate.profile_id, "generic-mtp");
+        assert_eq!(candidate.modes, vec![ServiceMode::Mtp]);
+        assert!(!candidate.vendor_name.is_empty());
+
+        let unknown_vendor = device(0x9999, 0x0001, vec![interface(0x06, 0x01, 0x01)]);
+        assert!(database.mtp_candidate(&unknown_vendor).is_none());
+
+        let webcam = device(0x04e8, 0x9999, vec![interface(0x0e, 0x01, 0x00)]);
+        assert!(database.mtp_candidate(&webcam).is_none());
+
+        let apple_ptp = device(0x05ac, 0x12a8, vec![interface(0x06, 0x01, 0x01)]);
+        assert!(database.mtp_candidate(&apple_ptp).is_none());
+    }
+
+    #[test]
+    fn mtp_candidate_is_discovered_as_relevant() {
+        use crate::registry::default_registry;
+        use crate::service::discover;
+
+        let database = DeviceDatabase::builtin().unwrap();
+        let registry = default_registry();
+        let devices = discover(
+            &database,
+            &registry,
+            vec![device(0x04e8, 0x9999, vec![interface(0x06, 0x01, 0x01)])],
+        );
+        assert_eq!(
+            devices[0].profile.as_ref().unwrap().profile_id,
+            "generic-mtp"
+        );
+        assert!(devices[0].is_relevant());
     }
 
     #[test]

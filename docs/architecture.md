@@ -134,6 +134,11 @@ database profile or at least one compiled protocol match. This keeps host hardwa
 webcams, card readers, hubs, and Bluetooth adapters out of the mobile-device UI. The raw USB scan is
 still used by diagnostics to report transport failures.
 
+A device exposing the standard Still Image/PTP interface (`06/01/01`) and a vendor ID already
+present in the mobile database receives the synthetic `generic-mtp` profile. It is shown as an
+MTP-only mobile candidate, with no operations, so a phone in file-transfer mode is not silently
+hidden. See [DFDR-0009](decisions/DFDR-0009-mtp-mobile-candidates.md).
+
 ## ADB boundary
 
 ADB authentication is intentionally delegated to the official local server. DeviceForge connects

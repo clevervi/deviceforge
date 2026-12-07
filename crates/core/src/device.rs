@@ -61,6 +61,7 @@ pub enum ServiceMode {
     Preloader,
     Dfu,
     Recovery,
+    Mtp,
     Diagnostic,
     Unknown,
 }
@@ -76,6 +77,7 @@ impl fmt::Display for ServiceMode {
             Self::Preloader => "preloader",
             Self::Dfu => "dfu",
             Self::Recovery => "recovery",
+            Self::Mtp => "mtp",
             Self::Diagnostic => "diagnostic",
             Self::Unknown => "unknown",
         })
@@ -177,6 +179,12 @@ impl DeviceDescriptor {
         self.has_interface(0xff, Some(0x42), Some(0x03))
     }
 
+    /// Standard USB Still Image / PTP interface used by Android MTP mode.
+    #[must_use]
+    pub fn is_mtp(&self) -> bool {
+        self.has_interface(0x06, Some(0x01), Some(0x01))
+    }
+
     /// Compact location for tables. Uses the physical port chain when the OS
     /// provides one, which avoids exposing long Windows instance paths.
     #[must_use]
@@ -201,6 +209,9 @@ impl DeviceDescriptor {
         }
         if self.is_fastboot() {
             modes.push(ServiceMode::Fastboot);
+        }
+        if self.is_mtp() {
+            modes.push(ServiceMode::Mtp);
         }
         modes
     }
@@ -331,6 +342,10 @@ mod tests {
         let fastboot = descriptor(vec![interface(0xff, 0x42, 0x03)]);
         assert!(fastboot.is_fastboot());
         assert_eq!(fastboot.interface_modes(), vec![ServiceMode::Fastboot]);
+
+        let mtp = descriptor(vec![interface(0x06, 0x01, 0x01)]);
+        assert!(mtp.is_mtp());
+        assert_eq!(mtp.interface_modes(), vec![ServiceMode::Mtp]);
 
         assert!(descriptor(vec![interface(0xff, 0x00, 0x00)])
             .interface_modes()

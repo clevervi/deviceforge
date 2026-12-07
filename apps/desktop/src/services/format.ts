@@ -44,6 +44,7 @@ export function modeLabel(mode: string): string {
     preloader: "Preloader",
     dfu: "DFU",
     recovery: "Recovery",
+    mtp: "MTP",
     diagnostic: "Diagnostic",
     unknown: "Unknown",
   };

@@ -80,6 +80,10 @@ export function DeviceDetailsPage() {
   const metadata = protocols.filter((protocol) =>
     device.protocols.some((match) => match.protocol === protocol.id),
   );
+  const profileName =
+    device.profile?.profile_id === "generic-mtp"
+      ? t("device.mtpProfile")
+      : device.profile?.profile_name;
 
   return (
     <div className="page-stack">
@@ -134,7 +138,7 @@ export function DeviceDetailsPage() {
             </div>
             <div>
               <span className="kv-label">{t("device.profile")}</span>
-              <strong>{device.profile?.profile_name ?? "—"}</strong>
+              <strong>{profileName ?? "—"}</strong>
             </div>
             <div>
               <span className="kv-label">{t("device.confidence")}</span>
@@ -142,7 +146,11 @@ export function DeviceDetailsPage() {
             </div>
           </div>
           {device.profile?.note && (
-            <p className="muted detail-note">{device.profile.note}</p>
+            <p className="muted detail-note">
+              {device.profile.profile_id === "generic-mtp"
+                ? t("operations.mtpBody")
+                : device.profile.note}
+            </p>
           )}
         </Card>
 
