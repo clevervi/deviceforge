@@ -25,15 +25,15 @@ This document distinguishes implementation, simulation, and physical validation.
 | Sanitized evidence report | Implemented | `IMPLEMENTED` (redaction test + host smoke) | Not applicable |
 | Desktop frontend and IPC | Implemented | `IMPLEMENTED` (typed IPC, real USB scan filtered to mobile devices, no sample devices) | `HARDWARE_PENDING` |
 | Desktop installer | Implemented | `IMPLEMENTED` (Windows NSIS install/launch/uninstall smoke test) | `HARDWARE_PENDING` |
-| MTP/PTP mobile candidate | Implemented | `SIMULATED` (known-vendor descriptor test) | `HARDWARE_PENDING` |
-| ADB local-server client | Implemented | `SIMULATED` (fake ADB server) | `HARDWARE_PENDING` |
+| MTP/PTP mobile candidate | Implemented | `IMPLEMENTED` (known-vendor descriptor test + real MTP device) | Validated 2026-12-07: Infinix X6870 (MTP detection; [report](reports/2026-12-07-infinix-note-50s-hardware.md)) |
+| ADB local-server client | Implemented | `SIMULATED` (fake ADB server) | Partial 2026-12-07: Infinix X6870 (devices/info; [report](reports/2026-12-07-infinix-note-50s-hardware.md)) |
 | ADB network connect/disconnect | Implemented | `SIMULATED` (fake ADB server) | `HARDWARE_PENDING` |
-| ADB shell v2 stdout/stderr/exit code | Implemented | `SIMULATED` (fake server frames) | `HARDWARE_PENDING` |
+| ADB shell v2 stdout/stderr/exit code | Implemented | `SIMULATED` (fake server frames) | Validated 2026-12-07: Infinix X6870 (read-only `getprop`) |
 | ADB push/pull | Implemented | `SIMULATED` (fake sync server) | `HARDWARE_PENDING` |
 | Fastboot command framing | Implemented | `SIMULATED` (mock transport) | `HARDWARE_PENDING` |
 | Fastboot streaming download/flash | Implemented | `SIMULATED` (mock transport) | `HARDWARE_PENDING` |
 | Fastboot erase/reboot/OEM | Implemented | `SIMULATED` (mock transport) | `HARDWARE_PENDING` |
-| MediaTek BROM detection | Implemented | `SIMULATED` (fixtures) | `HARDWARE_PENDING` |
+| MediaTek BROM detection | Implemented | `SIMULATED` (fixtures) | Partial 2026-12-07: Infinix X6870 preloader `0e8d:201c`; handshake pending |
 | MediaTek BROM handshake | Implemented | `SIMULATED` (mock transport) | `HARDWARE_PENDING` |
 | MediaTek Download Agent | **Not implemented** | — | — |
 | Qualcomm EDL detection | Implemented | `SIMULATED` (fixtures) | `HARDWARE_PENDING` |

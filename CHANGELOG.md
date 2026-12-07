@@ -24,6 +24,9 @@ the project uses Semantic Versioning.
   is filtered from the desktop dashboard, device list, operations, reports, CLI detect, and evidence.
 - Conservative MTP/PTP mobile candidates for known mobile vendors, shown as detection-only with
   guidance to enable USB debugging instead of silently disappearing.
+- First read-only hardware validation on an Infinix X6870: MTP candidate detection, ADB
+  devices/info, and ADB shell `getprop`. MediaTek preloader detection was observed; handshake,
+  fastboot, transfer, and destructive operations remain pending.
 - Advanced USB diagnostics toggle (off by default) that lists raw host USB hardware with a
   compatible/incompatible status for troubleshooting, plus a phone-troubleshooting checklist in
   Devices and Operations.

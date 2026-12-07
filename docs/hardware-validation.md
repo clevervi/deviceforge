@@ -10,16 +10,17 @@ screenshot or a successful compile as hardware validation.
 |---|---|
 | Automated workspace tests | Covered by CI |
 | Desktop shell smoke test | Recorded in [desktop-smoke-test.md](desktop-smoke-test.md) |
-| ADB on a physical phone | `HARDWARE_PENDING` |
+| MTP/PTP mobile candidate | Validated for detection on Infinix X6870 ([report](reports/2026-12-07-infinix-note-50s-hardware.md)) |
+| ADB devices/info/shell | Partial on Infinix X6870; push/pull/reboot pending |
+| MediaTek preloader detection | Partial on Infinix X6870; handshake pending |
 | Fastboot on a physical phone | `HARDWARE_PENDING` |
 | MediaTek BROM handshake | `HARDWARE_PENDING` |
 | Qualcomm EDL/Sahara hello | `HARDWARE_PENDING` |
 | Samsung Download detection | `HARDWARE_PENDING` |
 | Apple DFU/recovery detection | `HARDWARE_PENDING` |
-| MTP/PTP mobile candidate | `HARDWARE_PENDING` |
 
-No physical phone is currently available to the maintainer. The program below is ready for a
-validator with an authorized device.
+One physical Infinix device was available for read-only validation on 2026-12-07. It was not used
+for destructive operations, fastboot, or the BROM handshake.
 
 ## Test lanes
 

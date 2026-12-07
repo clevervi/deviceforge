@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "tool_version": "0.1.0",
+  "generated_at_unix": 1796677645,
+  "host": {
+    "os": "windows",
+    "arch": "x86_64",
+    "config_writable": true
+  },
+  "database": {
+    "vendors": 28,
+    "profiles": 28,
+    "usb_rules": 74
+  },
+  "protocols": [
+    {
+      "id": "fastboot",
+      "name": "Fastboot",
+      "support": "implemented",
+      "validation": "SIMULATED",
+      "capabilities": [
+        "detect",
+        "identify",
+        "flash",
+        "erase",
+        "reboot"
+      ],
+      "limitations": [
+        "Vendor-specific extensions are not assumed to exist.",
+        "Physical hardware validation is pending.",
+        "Windows requires the fastboot interface to be bound to WinUSB."
+      ]
+    },
+    {
+      "id": "adb",
+      "name": "Android Debug Bridge",
+      "support": "implemented",
+      "validation": "SIMULATED",
+      "capabilities": [
+        "detect",
+        "identify",
+        "shell",
+        "file transfer",
+        "reboot"
+      ],
+      "limitations": [
+        "Requires the local adb server and a device authorized by the user.",
+        "Native USB ADB authentication is intentionally not reimplemented.",
+        "Physical hardware validation is pending."
+      ]
+    },
+    {
+      "id": "mtk-brom",
+      "name": "MediaTek BROM",
+      "support": "experimental",
+      "validation": "SIMULATED",
+      "capabilities": [
+        "detect",
+        "identify",
+        "handshake"
+      ],
+      "limitations": [
+        "Download Agent upload is not implemented.",
+        "Preloader protocol is not implemented.",
+        "No partition read or write is exposed.",
+        "Physical hardware validation is pending."
+      ]
+    },
+    {
+      "id": "qualcomm-edl",
+      "name": "Qualcomm EDL / Sahara",
+      "support": "experimental",
+      "validation": "SIMULATED",
+      "capabilities": [
+        "detect",
+        "identify",
+        "negotiate"
+      ],
+      "limitations": [
+        "Firehose programming is not implemented.",
+        "No firmware image is uploaded.",
+        "No partition is read or written.",
+        "Physical hardware validation is pending."
+      ]
+    },
+    {
+      "id": "samsung-odin",
+      "name": "Samsung Download / Odin",
+      "support": "detection-only",
+      "validation": "SIMULATED",
+      "capabilities": [
+        "detect",
+        "identify"
+      ],
+      "limitations": [
+        "Odin framing and flashing are not implemented.",
+        "PIT parsing is not implemented.",
+        "No partition operation is exposed.",
+        "Physical hardware validation is pending."
+      ]
+    },
+    {
+      "id": "apple-recovery",
+      "name": "Apple DFU / Recovery",
+      "support": "detection-only",
+      "validation": "SIMULATED",
+      "capabilities": [
+        "detect",
+        "identify"
+      ],
+      "limitations": [
+        "Restore and firmware upload are not implemented.",
+        "libimobiledevice/idevicerestore are not linked.",
+        "Activation Lock and security bypasses are expressly out of scope.",
+        "Physical hardware validation is pending."
+      ]
+    }
+  ],
+  "usb_devices": [
+    {
+      "location": "1:029",
+      "vendor_id": 3725,
+      "product_id": 8220,
+      "manufacturer": null,
+      "product": "Infinix NOTE 50S 5G",
+      "modes": [
+        "adb",
+        "preloader"
+      ],
+      "profile": {
+        "vendor_id": "mediatek",
+        "vendor_name": "MediaTek (generic)",
+        "profile_id": "mediatek-brom",
+        "profile_name": "MediaTek BootROM / Preloader",
+        "platform": "android",
+        "chipset": "mediatek",
+        "modes": [
+          "preloader"
+        ],
+        "confidence": 80,
+        "note": "BROM handshake is experimental; the preloader uses a different protocol."
+      },
+      "protocols": [
+        {
+          "protocol": "mtk-brom",
+          "mode": "preloader",
+          "confidence": 95,
+          "evidence": "MediaTek preloader USB id"
+        },
+        {
+          "protocol": "adb",
+          "mode": "adb",
+          "confidence": 90,
+          "evidence": "USB interface ff/42/01"
+        }
+      ]
+    }
+  ],
+  "adb": {
+    "version": 41,
+    "error": null,
+    "devices": [
+      {
+        "serial": "<redacted-1>",
+        "state": "device",
+        "model": "Infinix_X6870",
+        "product": "X6870-OP",
+        "device": "Infinix-X6870",
+        "transport_id": "1"
+      }
+    ]
+  }
+}
