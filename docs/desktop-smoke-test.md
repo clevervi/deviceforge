@@ -21,7 +21,7 @@ No Android device was connected; every phone-dependent flow remains `HARDWARE_PE
 |---|---|---|
 | Installer runs without administrator | Pass | Exit code 0; Start Menu shortcut created |
 | Installed executable launches | Pass | Window titled `DeviceForge`; no console window |
-| Dashboard uses real USB discovery | Pass | Three host USB devices listed (webcam, card reader, generic hub); no sample phones |
+| Dashboard uses real USB discovery | Pass | Three host USB devices listed (webcam, card reader, generic USB device); no sample phones |
 | Empty device states | Pass | ADB list explicit when the server is stopped |
 | Devices page | Pass | Real VID/PID, masked serials, interface counts |
 | Device details | Pass | Real interface descriptors, protocols empty state, masked serial |
@@ -30,7 +30,7 @@ No Android device was connected; every phone-dependent flow remains `HARDWARE_PE
 | Reports | Pass | Real database/USB/ADB data; sanitized evidence export opens native save dialog |
 | Settings | Pass | ADB detected as unavailable; controls reflect it |
 | Dark/light theme | Pass | Persisted between launches |
-| Spanish/English | Pass | All pages and navigation translated |
+| Spanish/English | Pass | Navigation, page chrome, warnings, and empty states translated; canonical protocol metadata remains English |
 | Uninstall | Pass | Exit code 0; executable and Start Menu shortcut removed |
 | No console window | Pass | Release binary uses the Windows subsystem |
 | No simulated devices or progress | Pass | Empty states and real host USB data only |

@@ -169,6 +169,8 @@ a phone.
 - The application does not install WinUSB automatically; it explains the requirement and does not
   silently replace drivers.
 - The installer is currently unsigned; signing is a release prerequisite for broad distribution.
+- Canonical protocol capability and limitation metadata is shown in English; navigation, warnings,
+  errors, and empty states are localized.
 - A Windows smoke test covered launch, real USB discovery, navigation, light/dark themes, English/
   Spanish, native save dialog, firmware header inspection and SHA-256, per-user installation, and
   clean uninstallation. No phone was connected; phone-specific flows remain `HARDWARE_PENDING`.
