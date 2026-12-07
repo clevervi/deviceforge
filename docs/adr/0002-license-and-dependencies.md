@@ -1,0 +1,29 @@
+# ADR-0002: MIT OR Apache-2.0 and dependency policy
+
+- Status: Accepted
+- Date: 2026-12-07
+
+## Context
+
+The project will be public and may be embedded in commercial workflows. The protocol research
+landscape contains GPL tools (mtkclient, edl, Heimdall) and LGPL libraries (libimobiledevice,
+libusb). Linking or copying those implementations would constrain the project's license.
+
+## Decision
+
+- License first-party code under **MIT OR Apache-2.0**.
+- Use `nusb` (MIT/Apache) instead of libusb.
+- Do not copy code from GPL/LGPL reference projects. Use public protocol documentation and
+  independently written implementations.
+- Enforce an allowlist with `cargo-deny`.
+- Keep `Cargo.lock` in the repository for the binary.
+
+Allowed licenses include MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, and Unicode-3.0.
+GPL, AGPL, SSPL, and unknown licenses are denied unless a new ADR explicitly approves an exception.
+
+## Consequences
+
+- Downstream users can integrate DeviceForge without copyleft obligations.
+- Some existing implementations cannot be ported directly, increasing research effort.
+- `cargo-deny` must be updated deliberately when a dependency adds a new license.
+- Reference projects must remain references; no code or binaries are vendored.
