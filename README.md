@@ -117,6 +117,7 @@ DeviceForge Desktop is the primary interface for end users. It is a native Tauri
 - A close guard warns before closing during an active operation.
 - Reports with sanitized evidence export.
 - Dark/light themes and Spanish/English UI.
+- An advanced USB diagnostics view (off by default) and a “Phone not showing up?” checklist.
 - Serial numbers masked in every rendered path, including job labels.
 
 The GUI **does not execute `deviceforge.exe` as a subprocess** and does not implement protocols in

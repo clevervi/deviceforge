@@ -9,6 +9,7 @@ import type {
   PreparedErase,
   PreparedFlash,
   ProtocolInfo,
+  RawUsbDevice,
   SystemReport,
   ToolStatus,
   VerifyResult,
@@ -17,6 +18,7 @@ import type {
 export const api = {
   getDashboard: () => invoke<DashboardData>("get_dashboard"),
   scanDevices: () => invoke<DeviceSummary[]>("scan_devices"),
+  scanAllUsb: () => invoke<RawUsbDevice[]>("scan_all_usb"),
   getDeviceDetails: (id: string) =>
     invoke<DeviceDetails>("get_device_details", { id }),
   listProtocols: () => invoke<ProtocolInfo[]>("list_protocols"),

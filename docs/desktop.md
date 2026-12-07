@@ -56,6 +56,7 @@ Queries:
 | `get_app_version` | Application version |
 | `get_dashboard` | System, USB, ADB, protocols, devices |
 | `scan_devices` | Compatible mobile devices |
+| `scan_all_usb` | Full raw USB inventory for advanced diagnostics |
 | `get_device_details` | Interfaces and protocols for one device |
 | `list_protocols` | Compiled protocol metadata |
 | `get_doctor` | Environment diagnostics |
@@ -109,8 +110,13 @@ chunks. Operations that cannot stop safely do not expose a cancel button.
 - **Firmware:** drag/drop or file picker, header inspection, SHA-256 verification, use in operations.
 - **Activity:** live jobs, progress, phases, logs, results, cancellation.
 - **Reports:** environment diagnostics and sanitized evidence export.
-- **Settings:** dark/light theme, Spanish/English, ADB server start, tool detection, privacy.
+- **Settings:** dark/light theme, Spanish/English, ADB server start, tool detection, privacy, and an
+  advanced USB diagnostics toggle (off by default) that lists host hardware for troubleshooting
+  without making it operable.
 - **About:** version, license, scope, and architectural references.
+
+Both **Devices** and **Operations** include a “Phone not showing up?” checklist with USB mode,
+debugging authorization, Platform Tools, WinUSB, and cable guidance.
 
 ## Real-data rule
 

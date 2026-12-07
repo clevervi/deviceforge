@@ -19,6 +19,7 @@ import { ErrorBanner } from "../components/ui/ErrorBanner";
 import { PageHeader } from "../components/ui/PageHeader";
 import { Spinner } from "../components/ui/Spinner";
 import { StatusPill } from "../components/ui/StatusPill";
+import { PhoneHelp } from "../components/devices/PhoneHelp";
 import { useDashboard } from "../hooks/useDashboard";
 import { useI18n, type MessageKey } from "../i18n";
 import { api } from "../services/api";
@@ -315,6 +316,7 @@ export function OperationsPage() {
             </Link>
           }
         />
+        <PhoneHelp />
       </div>
     );
   }

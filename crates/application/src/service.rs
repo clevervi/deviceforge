@@ -17,8 +17,8 @@ use deviceforge_qualcomm::SaharaDevice;
 use deviceforge_security::{Confirmation, Policy};
 
 use crate::dto::{
-    DashboardData, DeviceDetails, DeviceSummary, MtkResult, ProtocolInfo, SaharaResult, ToolStatus,
-    VerifyResult,
+    DashboardData, DeviceDetails, DeviceSummary, MtkResult, ProtocolInfo, RawUsbDevice,
+    SaharaResult, ToolStatus, VerifyResult,
 };
 
 /// Shared use-case layer used by the desktop IPC backend. It is kept
@@ -74,6 +74,27 @@ impl ApplicationService {
             device: summary_from(device),
             interfaces: device.usb.interfaces.clone(),
         })
+    }
+
+    /// Raw USB inventory for the advanced diagnostic view. Entries are never
+    /// presented as operable devices; `compatible` marks the mobile-relevant
+    /// subset. Serial numbers are intentionally omitted.
+    pub fn all_usb_devices(&self) -> Result<Vec<RawUsbDevice>> {
+        Ok(self
+            .discover()?
+            .iter()
+            .map(|device| RawUsbDevice {
+                id: device.usb.location(),
+                location: device.usb.location(),
+                label: device.usb.label(),
+                manufacturer: device.usb.manufacturer.clone(),
+                product: device.usb.product.clone(),
+                vendor_id: device.usb.vendor_id,
+                product_id: device.usb.product_id,
+                interface_count: device.usb.interfaces.len(),
+                compatible: device.is_relevant(),
+            })
+            .collect())
     }
 
     #[must_use]

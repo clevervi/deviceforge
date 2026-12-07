@@ -197,10 +197,15 @@ export function DashboardPage() {
               title={t("dashboard.noDevices")}
               body={t("dashboard.noDevicesBody")}
               action={
-                <button type="button" className="btn btn-primary" onClick={() => void refresh()}>
-                  <RefreshCw size={15} />
-                  {t("dashboard.scan")}
-                </button>
+                <div className="inline-actions">
+                  <button type="button" className="btn btn-primary" onClick={() => void refresh()}>
+                    <RefreshCw size={15} />
+                    {t("dashboard.scan")}
+                  </button>
+                  <Link to="/devices" className="btn btn-ghost">
+                    {t("help.needHelp")}
+                  </Link>
+                </div>
               }
             />
           ) : (

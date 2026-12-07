@@ -76,6 +76,18 @@ export interface DeviceDetails {
   interfaces: InterfaceDescriptor[];
 }
 
+export interface RawUsbDevice {
+  id: string;
+  location: string;
+  label: string;
+  manufacturer: string | null;
+  product: string | null;
+  vendor_id: number;
+  product_id: number;
+  interface_count: number;
+  compatible: boolean;
+}
+
 export interface ProtocolInfo {
   id: string;
   name: string;

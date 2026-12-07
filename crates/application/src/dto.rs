@@ -42,6 +42,19 @@ pub struct ProtocolInfo {
 }
 
 #[derive(Debug, Clone, Serialize)]
+pub struct RawUsbDevice {
+    pub id: String,
+    pub location: String,
+    pub label: String,
+    pub manufacturer: Option<String>,
+    pub product: Option<String>,
+    pub vendor_id: u16,
+    pub product_id: u16,
+    pub interface_count: usize,
+    pub compatible: bool,
+}
+
+#[derive(Debug, Clone, Serialize)]
 pub struct DashboardData {
     pub system: SystemReport,
     pub devices: Vec<DeviceSummary>,

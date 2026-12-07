@@ -8,7 +8,7 @@ mod dto;
 mod service;
 
 pub use dto::{
-    DashboardData, DeviceDetails, DeviceSummary, MtkResult, ProtocolInfo, SaharaResult, ToolStatus,
-    VerifyResult,
+    DashboardData, DeviceDetails, DeviceSummary, MtkResult, ProtocolInfo, RawUsbDevice,
+    SaharaResult, ToolStatus, VerifyResult,
 };
 pub use service::{find_adb, ApplicationService};

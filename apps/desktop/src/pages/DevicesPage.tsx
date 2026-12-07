@@ -9,6 +9,7 @@ import {
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { DeviceCard } from "../components/devices/DeviceCard";
+import { PhoneHelp } from "../components/devices/PhoneHelp";
 import { Card } from "../components/ui/Card";
 import { EmptyState } from "../components/ui/EmptyState";
 import { ErrorBanner } from "../components/ui/ErrorBanner";
@@ -174,6 +175,8 @@ export function DevicesPage() {
           </div>
         )}
       </Card>
+
+      {usbDevices.length === 0 && <PhoneHelp />}
     </div>
   );
 }

@@ -30,6 +30,8 @@ No Android device was connected; every phone-dependent flow remains `HARDWARE_PE
 | Firmware inspection | Pass | 16-byte Android boot header detected; size and SHA-256 shown |
 | Reports | Pass | Real database/USB/ADB data; sanitized evidence export opens native save dialog |
 | Settings | Pass | ADB detected as unavailable; controls reflect it |
+| USB diagnostics toggle | Pass | Off by default; enabling showed the host webcam as Not compatible while main views stayed empty |
+| Phone troubleshooting checklist | Pass | Visible on Devices/Operations empty states with USB mode, debugging, tools, driver, and cable steps |
 | Dark/light theme | Pass | Persisted between launches |
 | Spanish/English | Pass | Navigation, page chrome, warnings, and empty states translated; canonical protocol metadata remains English |
 | Uninstall | Pass | Exit code 0; executable and Start Menu shortcut removed |

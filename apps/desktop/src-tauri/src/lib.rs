@@ -29,6 +29,7 @@ pub fn run() {
             commands::get_app_version,
             commands::get_dashboard,
             commands::scan_devices,
+            commands::scan_all_usb,
             commands::get_device_details,
             commands::list_protocols,
             commands::get_doctor,

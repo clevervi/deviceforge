@@ -51,6 +51,14 @@ pub async fn scan_devices(state: State<'_, AppState>) -> Result<Vec<DeviceSummar
 }
 
 #[tauri::command]
+pub async fn scan_all_usb(
+    state: State<'_, AppState>,
+) -> Result<Vec<deviceforge_application::RawUsbDevice>, String> {
+    let service = state.service.clone();
+    blocking(move || service.all_usb_devices().map_err(err)).await
+}
+
+#[tauri::command]
 pub async fn get_device_details(
     state: State<'_, AppState>,
     id: String,

@@ -22,6 +22,9 @@ the project uses Semantic Versioning.
   watcher; Vitest and Rust job-lock tests.
 - Mobile-focused USB discovery: host PC hardware (webcams, card readers, hubs, Bluetooth adapters)
   is filtered from the desktop dashboard, device list, operations, reports, CLI detect, and evidence.
+- Advanced USB diagnostics toggle (off by default) that lists raw host USB hardware with a
+  compatible/incompatible status for troubleshooting, plus a phone-troubleshooting checklist in
+  Devices and Operations.
 
 ## [0.1.0] - 2026-12-07
 
