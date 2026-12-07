@@ -24,8 +24,7 @@ the project uses Semantic Versioning.
 - Mock transport, fixtures, scripted TCP server, and integration tests.
 - Documentation: architecture, ADRs, protocol notes, validation and compatibility matrices,
   roadmap, build and testing guides, publishing guide.
-- GitHub Actions for formatting, Clippy, tests, release builds, dependency audit, license policy,
-  and dependency review.
+- GitHub Actions for formatting, Clippy, tests, release builds, RustSec audit, and license policy.
 
 ### Security
 

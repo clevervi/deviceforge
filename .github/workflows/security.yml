@@ -33,15 +33,6 @@ jobs:
           command: check
           arguments: --all-features
 
-  dependency-review:
-    name: Dependency review
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/dependency-review-action@v4
-        with:
-          fail-on-severity: high
+  # Dependency review is intentionally not part of the required pipeline.
+  # It requires the repository dependency graph, which is not available on this
+  # repository. cargo-audit and cargo-deny are the authoritative checks.

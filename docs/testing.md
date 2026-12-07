@@ -88,5 +88,5 @@ This validates the client's wire behavior; it is still SIMULATED.
 ## CI
 
 `.github/workflows/ci.yml` runs formatting, Clippy, tests, and a release build on Linux, Windows,
-and macOS. `.github/workflows/security.yml` runs `cargo audit`, `cargo deny`, and dependency review.
-CI cannot validate hardware and does not change hardware status.
+and macOS. `.github/workflows/security.yml` runs `cargo audit` and `cargo deny`. CI cannot validate
+hardware and does not change hardware status.

@@ -117,6 +117,7 @@ the evidence rules in [docs/validation-matrix.md](docs/validation-matrix.md).
 - [ ] No prohibited functionality is included.
 - [ ] No secrets or personal data are included.
 - [ ] Hardware claims include reproducible evidence, if any.
+- [ ] Major dependency updates are discussed in a dedicated issue before merge.
 
 ## License
 
