@@ -376,6 +376,7 @@ Detailed acceptance criteria: [docs/roadmap.md](docs/roadmap.md).
 - [Desktop smoke test](docs/desktop-smoke-test.md)
 - [Hardware validation program](docs/hardware-validation.md)
 - [Infinix X6870 validation report](docs/reports/2026-12-07-infinix-note-50s-hardware.md)
+- [Windows code signing](docs/signing.md)
 - [Governance](GOVERNANCE.md)
 - [Testing strategy](docs/testing.md)
 - [Hardware evidence reports](docs/evidence.md)
