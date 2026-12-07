@@ -1,0 +1,15 @@
+[package]
+name = "deviceforge-security"
+description = "Operation risk and confirmation policy for DeviceForge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+deviceforge-core = { path = "../core" }
+
+[lints]
+workspace = true

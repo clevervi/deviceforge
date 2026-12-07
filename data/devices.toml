@@ -1,0 +1,533 @@
+# DeviceForge embedded device database.
+#
+# Rules:
+#   - vendor is required (VID).
+#   - product matches an exact PID.
+#   - product_from/product_to define an inclusive range.
+#   - interface restricts by USB class/subclass/protocol.
+#   - modes: adb, fastboot, download, edl, brom, preloader, dfu, recovery,
+#     sideload, diagnostic, unknown.
+#
+# Detection does not depend on this file to function: an Android device that
+# exposes the standard ADB or fastboot interface is detected generically. Add
+# concrete models here to enrich naming, chipset, and mode information.
+
+schema_version = 1
+
+# ---------------------------------------------------------------------------
+# Google
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "google"
+name = "Google"
+aliases = ["Pixel", "Nexus"]
+
+[[vendors.devices]]
+id = "google-pixel"
+name = "Google Pixel / Nexus (Android)"
+platform = "android"
+notes = "SoC varies by model (Snapdragon, Exynos, or Tensor)."
+usb = [
+  { vendor = "0x18d1", product = "0x4ee0", modes = ["fastboot"], confidence = 98, note = "Standard fastboot interface" },
+  { vendor = "0x18d1", product = "0x4ee7", modes = ["adb"], confidence = 90, note = "Composite ADB" },
+  { vendor = "0x18d1", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 85 },
+  { vendor = "0x18d1", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 80 },
+]
+
+# ---------------------------------------------------------------------------
+# Samsung
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "samsung"
+name = "Samsung"
+aliases = ["Galaxy"]
+
+[[vendors.devices]]
+id = "samsung-galaxy"
+name = "Samsung Galaxy (Android / Odin)"
+platform = "android"
+notes = "Samsung uses Odin/Download mode; not every model exposes fastboot."
+usb = [
+  { vendor = "0x04e8", product = "0x685d", modes = ["download"], confidence = 99, note = "Download mode (Odin)" },
+  { vendor = "0x04e8", product = "0x6860", modes = ["adb"], confidence = 55, note = "Composite MTP/ADB; the actual mode depends on the USB setting" },
+  { vendor = "0x04e8", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 70 },
+]
+
+# ---------------------------------------------------------------------------
+# Xiaomi / Redmi / POCO
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "xiaomi"
+name = "Xiaomi"
+aliases = ["Redmi", "POCO"]
+
+[[vendors.devices]]
+id = "xiaomi-android"
+name = "Xiaomi / Redmi / POCO (Android)"
+platform = "android"
+notes = "Chipset varies between Snapdragon and MediaTek by model."
+usb = [
+  { vendor = "0x2717", product = "0xff40", modes = ["fastboot"], confidence = 95, note = "Xiaomi fastboot" },
+  { vendor = "0x2717", product = "0xff48", modes = ["adb"], confidence = 85, note = "Composite ADB" },
+  { vendor = "0x2717", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 80 },
+  { vendor = "0x2717", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 75 },
+]
+
+# ---------------------------------------------------------------------------
+# OnePlus
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "oneplus"
+name = "OnePlus"
+
+[[vendors.devices]]
+id = "oneplus-android"
+name = "OnePlus (Android)"
+platform = "android"
+notes = "BBK family; some models share a VID with OPPO/Realme."
+usb = [
+  { vendor = "0x2a70", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 75 },
+  { vendor = "0x2a70", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 75 },
+]
+
+# ---------------------------------------------------------------------------
+# OPPO
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "oppo"
+name = "OPPO"
+
+[[vendors.devices]]
+id = "oppo-android"
+name = "OPPO (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x22d9", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 70 },
+  { vendor = "0x22d9", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 70 },
+]
+
+# ---------------------------------------------------------------------------
+# Huawei / Honor
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "huawei"
+name = "Huawei / Honor"
+
+[[vendors.devices]]
+id = "huawei-android"
+name = "Huawei / Honor (Android)"
+platform = "android"
+notes = "Some recent models do not allow official bootloader unlocking."
+usb = [
+  { vendor = "0x12d1", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 70 },
+  { vendor = "0x12d1", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 70 },
+]
+
+# ---------------------------------------------------------------------------
+# Motorola
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "motorola"
+name = "Motorola"
+aliases = ["Moto"]
+
+[[vendors.devices]]
+id = "motorola-android"
+name = "Motorola (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x22b8", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 75 },
+  { vendor = "0x22b8", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 70 },
+]
+
+# ---------------------------------------------------------------------------
+# Sony
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "sony"
+name = "Sony"
+aliases = ["Xperia"]
+
+[[vendors.devices]]
+id = "sony-xperia"
+name = "Sony Xperia (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x0fce", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 75 },
+  { vendor = "0x0fce", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 70 },
+]
+
+# ---------------------------------------------------------------------------
+# LG
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "lg"
+name = "LG"
+
+[[vendors.devices]]
+id = "lg-android"
+name = "LG (Android / Download)"
+platform = "android"
+usb = [
+  { vendor = "0x1004", product = "0x633e", modes = ["download"], confidence = 70, note = "Download mode observed on several models" },
+  { vendor = "0x1004", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 65 },
+  { vendor = "0x1004", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 65 },
+]
+
+# ---------------------------------------------------------------------------
+# ASUS
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "asus"
+name = "ASUS"
+
+[[vendors.devices]]
+id = "asus-android"
+name = "ASUS (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x0b05", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 65 },
+  { vendor = "0x0b05", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 65 },
+]
+
+# ---------------------------------------------------------------------------
+# vivo
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "vivo"
+name = "vivo"
+
+[[vendors.devices]]
+id = "vivo-android"
+name = "vivo (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x2d95", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 60 },
+  { vendor = "0x2d95", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 60 },
+]
+
+# ---------------------------------------------------------------------------
+# ZTE
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "zte"
+name = "ZTE"
+
+[[vendors.devices]]
+id = "zte-android"
+name = "ZTE (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x19d2", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 60 },
+  { vendor = "0x19d2", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 60 },
+]
+
+# ---------------------------------------------------------------------------
+# HTC
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "htc"
+name = "HTC"
+
+[[vendors.devices]]
+id = "htc-android"
+name = "HTC (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x0bb4", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 65 },
+  { vendor = "0x0bb4", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 65 },
+]
+
+# ---------------------------------------------------------------------------
+# Lenovo
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "lenovo"
+name = "Lenovo"
+aliases = ["Motorola (Lenovo)"]
+
+[[vendors.devices]]
+id = "lenovo-android"
+name = "Lenovo (Android)"
+platform = "android"
+notes = "Some Motorola devices identify with Lenovo's VID; others use 0x22b8."
+usb = [
+  { vendor = "0x17ef", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 65 },
+  { vendor = "0x17ef", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 65 },
+]
+
+# ---------------------------------------------------------------------------
+# Acer
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "acer"
+name = "Acer"
+
+[[vendors.devices]]
+id = "acer-android"
+name = "Acer (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x0502", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 60 },
+  { vendor = "0x0502", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 60 },
+]
+
+# ---------------------------------------------------------------------------
+# Sharp
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "sharp"
+name = "Sharp"
+aliases = ["Aquos"]
+
+[[vendors.devices]]
+id = "sharp-aquos"
+name = "Sharp Aquos (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x04dd", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 60 },
+  { vendor = "0x04dd", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 60 },
+]
+
+# ---------------------------------------------------------------------------
+# Fujitsu
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "fujitsu"
+name = "Fujitsu"
+aliases = ["Fujitsu Mobile", "arrows"]
+
+[[vendors.devices]]
+id = "fujitsu-android"
+name = "Fujitsu (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x04c5", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 55 },
+  { vendor = "0x04c5", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 55 },
+]
+
+# ---------------------------------------------------------------------------
+# Kyocera
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "kyocera"
+name = "Kyocera"
+
+[[vendors.devices]]
+id = "kyocera-android"
+name = "Kyocera (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x0482", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 55 },
+  { vendor = "0x0482", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 55 },
+]
+
+# ---------------------------------------------------------------------------
+# Razer
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "razer"
+name = "Razer"
+
+[[vendors.devices]]
+id = "razer-android"
+name = "Razer Phone (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x1532", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 60 },
+  { vendor = "0x1532", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 60 },
+]
+
+# ---------------------------------------------------------------------------
+# TCL / Alcatel
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "tcl"
+name = "TCL / Alcatel"
+
+[[vendors.devices]]
+id = "tcl-android"
+name = "TCL / Alcatel (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x1bbb", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 60 },
+  { vendor = "0x1bbb", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 60 },
+]
+
+# ---------------------------------------------------------------------------
+# BlackBerry
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "blackberry"
+name = "BlackBerry"
+
+[[vendors.devices]]
+id = "blackberry-android"
+name = "BlackBerry (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x0fca", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 55 },
+  { vendor = "0x0fca", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 55 },
+]
+
+# ---------------------------------------------------------------------------
+# Meizu
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "meizu"
+name = "Meizu"
+
+[[vendors.devices]]
+id = "meizu-android"
+name = "Meizu (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x2a45", product = "0x0c02", modes = ["adb"], confidence = 75, note = "MTP + ADB (MX Phone)" },
+  { vendor = "0x2a45", product = "0x200a", modes = ["adb"], confidence = 75, note = "MTP + ACM + ADB (MX Phone)" },
+  { vendor = "0x2a45", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 65 },
+  { vendor = "0x2a45", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 55 },
+]
+
+# ---------------------------------------------------------------------------
+# Fairphone
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "fairphone"
+name = "Fairphone"
+
+[[vendors.devices]]
+id = "fairphone-android"
+name = "Fairphone (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x2ae5", product = "0x9039", modes = ["adb"], confidence = 75, note = "MTP + ADB" },
+  { vendor = "0x2ae5", product = "0x904e", modes = ["adb"], confidence = 75, note = "PTP + ADB" },
+  { vendor = "0x2ae5", product = "0x9015", modes = ["adb"], confidence = 75, note = "Mass storage + ADB" },
+  { vendor = "0x2ae5", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 65 },
+  { vendor = "0x2ae5", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 55 },
+]
+
+# ---------------------------------------------------------------------------
+# HMD Global / Nokia
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "hmd"
+name = "HMD Global"
+aliases = ["Nokia"]
+
+[[vendors.devices]]
+id = "hmd-nokia"
+name = "Nokia / HMD (Android)"
+platform = "android"
+usb = [
+  { vendor = "0x2e04", product = "0xc009", modes = ["fastboot"], confidence = 90, note = "Nokia 1 bootloader (observed)" },
+  { vendor = "0x2e04", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 70 },
+  { vendor = "0x2e04", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 65 },
+]
+
+# ---------------------------------------------------------------------------
+# MediaTek (generic)
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "mediatek"
+name = "MediaTek (generic)"
+
+[[vendors.devices]]
+id = "mediatek-brom"
+name = "MediaTek BootROM / Preloader"
+platform = "android"
+chipset = "mediatek"
+notes = "BROM handshake is experimental; the preloader uses a different protocol."
+usb = [
+  { vendor = "0x0e8d", product = "0x0003", modes = ["brom"], confidence = 99, note = "BootROM USB" },
+  { vendor = "0x0e8d", product = "0x2000", modes = ["preloader"], confidence = 95, note = "Preloader" },
+  { vendor = "0x0e8d", product = "0x201c", modes = ["preloader"], confidence = 80 },
+  { vendor = "0x0e8d", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 75 },
+  { vendor = "0x0e8d", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 70 },
+]
+
+# ---------------------------------------------------------------------------
+# Qualcomm (generic)
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "qualcomm"
+name = "Qualcomm (generic)"
+
+[[vendors.devices]]
+id = "qualcomm-edl"
+name = "Qualcomm EDL / Sahara"
+platform = "android"
+chipset = "qualcomm"
+notes = "Sahara reports the initial request; Firehose programming requires model-specific firmware."
+usb = [
+  { vendor = "0x05c6", product = "0x9008", modes = ["edl"], confidence = 99, note = "Emergency Download (9008)" },
+  { vendor = "0x05c6", product = "0x900e", modes = ["diagnostic"], confidence = 80, note = "Diagnostic port" },
+  { vendor = "0x05c6", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 60 },
+  { vendor = "0x05c6", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 60 },
+]
+
+# ---------------------------------------------------------------------------
+# Apple
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "apple"
+name = "Apple"
+aliases = ["iPhone", "iPad"]
+
+[[vendors.devices]]
+id = "apple-idevice"
+name = "iPhone / iPad (DFU / Recovery)"
+platform = "apple"
+chipset = "apple"
+notes = "Detection only. Restore requires libimobiledevice/idevicerestore and Apple-signed firmware."
+usb = [
+  { vendor = "0x05ac", product = "0x1227", modes = ["dfu"], confidence = 99, note = "DFU" },
+  { vendor = "0x05ac", product = "0x1281", modes = ["recovery"], confidence = 95, note = "Recovery mode" },
+  { vendor = "0x05ac", product = "0x12a8", modes = ["unknown"], confidence = 60, note = "iDevice in normal mode" },
+]
+
+# ---------------------------------------------------------------------------
+# Unisoc / Spreadtrum (generic)
+# ---------------------------------------------------------------------------
+
+[[vendors]]
+id = "unisoc"
+name = "Unisoc / Spreadtrum (generic)"
+
+[[vendors.devices]]
+id = "unisoc-android"
+name = "Unisoc (Android)"
+platform = "android"
+chipset = "unisoc"
+notes = "SPRD download mode varies by model; this entry covers standard ADB/fastboot only."
+usb = [
+  { vendor = "0x1782", interface = { class = "0xff", subclass = "0x42", protocol = "0x03" }, modes = ["fastboot"], confidence = 60 },
+  { vendor = "0x1782", interface = { class = "0xff", subclass = "0x42", protocol = "0x01" }, modes = ["adb"], confidence = 60 },
+]

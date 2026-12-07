@@ -1,0 +1,21 @@
+[package]
+name = "deviceforge-operations"
+description = "Guarded maintenance workflows for DeviceForge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+deviceforge-core = { path = "../core" }
+deviceforge-fastboot = { path = "../protocols/fastboot" }
+deviceforge-security = { path = "../security" }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

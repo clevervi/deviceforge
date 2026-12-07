@@ -1,0 +1,20 @@
+[package]
+name = "deviceforge-core"
+description = "Core contracts, device model, protocol metadata, and shared utilities for DeviceForge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+hex.workspace = true
+serde.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

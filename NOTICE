@@ -1,0 +1,9 @@
+DeviceForge
+Copyright 2026 clevervi and DeviceForge contributors
+
+This product includes software developed by third parties. Direct dependencies are
+listed in Cargo.lock; see THIRD_PARTY.md for the dependency and reference-project
+inventory. No GPL or LGPL implementation code is linked or copied.
+
+Protocol research references (mtkclient, edl, Heimdall, libimobiledevice) are
+acknowledged for public protocol documentation and terminology only.

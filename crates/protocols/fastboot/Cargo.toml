@@ -1,0 +1,21 @@
+[package]
+name = "deviceforge-fastboot"
+description = "Native fastboot protocol implementation for DeviceForge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+tracing.workspace = true
+deviceforge-core = { path = "../../core" }
+deviceforge-transports = { path = "../../transports" }
+
+[dev-dependencies]
+deviceforge-testing = { path = "../../testing" }
+
+[lints]
+workspace = true

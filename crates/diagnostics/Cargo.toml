@@ -1,0 +1,19 @@
+[package]
+name = "deviceforge-diagnostics"
+description = "Environment and device diagnostics for DeviceForge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+deviceforge-core = { path = "../core" }
+deviceforge-transports = { path = "../transports" }
+deviceforge-discovery = { path = "../discovery" }
+deviceforge-adb = { path = "../protocols/adb" }
+
+[lints]
+workspace = true

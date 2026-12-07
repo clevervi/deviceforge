@@ -1,0 +1,20 @@
+[package]
+name = "deviceforge-adb"
+description = "Encapsulated ADB local-server integration for DeviceForge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+deviceforge-core = { path = "../../core" }
+
+[dev-dependencies]
+deviceforge-testing = { path = "../../testing" }
+tempfile.workspace = true
+
+[lints]
+workspace = true

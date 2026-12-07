@@ -1,0 +1,17 @@
+[package]
+name = "deviceforge-transports"
+description = "Pure-Rust USB transport layer for DeviceForge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+nusb.workspace = true
+serde.workspace = true
+deviceforge-core = { path = "../core" }
+
+[lints]
+workspace = true

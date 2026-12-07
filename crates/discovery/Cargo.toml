@@ -1,0 +1,28 @@
+[package]
+name = "deviceforge-discovery"
+description = "USB discovery, device database, and protocol probing for DeviceForge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+toml.workspace = true
+deviceforge-core = { path = "../core" }
+deviceforge-transports = { path = "../transports" }
+deviceforge-adb = { path = "../protocols/adb" }
+deviceforge-fastboot = { path = "../protocols/fastboot" }
+deviceforge-mtk = { path = "../protocols/mtk" }
+deviceforge-qualcomm = { path = "../protocols/qualcomm" }
+deviceforge-samsung = { path = "../protocols/samsung" }
+deviceforge-apple = { path = "../protocols/apple" }
+
+[dev-dependencies]
+deviceforge-testing = { path = "../testing" }
+tempfile.workspace = true
+
+[lints]
+workspace = true
