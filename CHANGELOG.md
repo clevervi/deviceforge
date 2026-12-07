@@ -11,6 +11,15 @@ the project uses Semantic Versioning.
   claims, redacted serial numbers).
 - DeviceForge Decision Records (DFDRs) replace the generic ADR nomenclature; the decision log
   now lives in `docs/decisions/`.
+- DeviceForge Desktop: Tauri 2 + React 19 + TypeScript + Vite application with dashboard, devices,
+  device details, operations, firmware, activity, reports, settings, and about pages.
+- Reusable `deviceforge-application` use-case layer shared by the desktop backend and available to
+  the CLI.
+- Background job manager with real progress, logs, results, errors, device locks, one-use flash and
+  erase confirmation tokens, and cooperative cancellation.
+- Windows NSIS installer target, application icon, dark/light theme, and Spanish/English i18n.
+- Serial masking in cards, tables, job labels, and confirmation dialogs; USB and ADB live-change
+  watcher; Vitest and Rust job-lock tests.
 
 ## [0.1.0] - 2026-12-07
 

@@ -142,6 +142,7 @@ library; no path-helper crate is required.
 | Destructive mistakes | Data loss/brick | Pre-flight validation, SHA-256, exact token, dry-run, non-interactive refusal |
 | License contamination | Legal risk | Clean-room protocol work, no GPL code, cargo-deny allowlist |
 | Overclaiming | Loss of trust | Static metadata, validation matrix, tests required for every claim |
+| Desktop dependency licenses | MPL-2.0 crates in the Tauri/webview tree | Allow MPL-2.0 for unmodified dependencies; no copied code; cargo-deny |
 
 ## Decision summary
 

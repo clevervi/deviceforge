@@ -20,8 +20,10 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Install cargo-audit
         run: cargo install cargo-audit --locked
-      - name: Audit dependencies
+      - name: Audit workspace dependencies
         run: cargo audit
+      - name: Audit desktop dependencies
+        run: cargo audit --file apps/desktop/src-tauri/Cargo.lock
 
   licenses:
     name: License and dependency policy
@@ -32,6 +34,17 @@ jobs:
         with:
           command: check
           arguments: --all-features
+
+  desktop-licenses:
+    name: Desktop license policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - name: Check desktop dependency licenses
+        run: cargo deny --manifest-path apps/desktop/src-tauri/Cargo.toml --config deny.toml check
 
   # Dependency review is intentionally not part of the required pipeline.
   # It requires the repository dependency graph, which is not available on this

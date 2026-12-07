@@ -21,6 +21,9 @@ The project uses three public validation labels:
 | Discovery integration | `crates/discovery/tests/detection.rs` | Database, overlays, registry, generic fallback |
 | Security | `crates/security` and `crates/operations` | Destructive confirmation, dry-run ordering |
 | Evidence | `deviceforge-diagnostics` | Identifier redaction and JSON report structure |
+| Desktop frontend | `apps/desktop` | TypeScript check, Vitest format/masking tests, Vite production build |
+| Desktop backend | `apps/desktop/src-tauri` | Tauri commands, job lifecycle, locks, token commands, watcher |
+| Desktop IPC | Manual smoke | Real commands invoked from the running app; no sample devices |
 | Compatibility | Database fixtures and matrix tests | Known IDs and interface classes |
 | Regression | Protocol tests for command length, framing, partition validation | Prevent silent protocol changes |
 
@@ -31,6 +34,16 @@ cargo test --workspace
 cargo test -p deviceforge-fastboot
 cargo test -p deviceforge-adb --test wire
 cargo test -p deviceforge-discovery --test detection
+
+cd apps/desktop
+npm run check
+npm run test
+npm run build
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+cargo test --manifest-path src-tauri/Cargo.toml --lib
+cargo check --manifest-path src-tauri/Cargo.toml
+npx tauri build --no-bundle
 ```
 
 Full quality gate:

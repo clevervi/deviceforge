@@ -47,6 +47,11 @@ If private reporting is unavailable, contact the maintainer through the GitHub p
   ADB private keys.
 - GPL/LGPL reference implementations are not linked or copied.
 - `cargo audit` and `cargo deny` run in CI.
+- The desktop backend exposes typed Tauri commands; it never shells out to `deviceforge.exe` for
+  device operations. Flash and erase require a one-use token after the visual confirmation dialog.
+- Long operations run on background threads with per-device locks; the UI cannot open two
+  incompatible writes on the same device.
+- The desktop app does not install or replace USB drivers silently.
 
 ## Disclosure
 

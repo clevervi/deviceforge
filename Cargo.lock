@@ -194,6 +194,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "deviceforge-application"
+version = "0.1.0"
+dependencies = [
+ "deviceforge-adb",
+ "deviceforge-core",
+ "deviceforge-diagnostics",
+ "deviceforge-discovery",
+ "deviceforge-fastboot",
+ "deviceforge-mtk",
+ "deviceforge-operations",
+ "deviceforge-qualcomm",
+ "deviceforge-security",
+ "deviceforge-transports",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
 name = "deviceforge-cli"
 version = "0.1.0"
 dependencies = [

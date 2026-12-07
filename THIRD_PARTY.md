@@ -23,6 +23,11 @@ variables, so no path-helper dependency is linked.
 
 `cargo-deny` enforces the allowlist. CI runs `cargo audit` for advisories.
 
+The desktop application adds Tauri 2, its webview ecosystem, and React/Vite tooling. Some Tauri
+transitive crates (HTML/CSS parsing) use MPL-2.0. They are unmodified, source-distributed
+dependencies; no MPL code is copied into first-party DeviceForge files. See
+`apps/desktop/src-tauri/Cargo.lock` and `apps/desktop/package-lock.json`.
+
 ## Reference projects (not linked, not copied)
 
 These projects informed protocol terminology and public behavior. No source code, headers, or

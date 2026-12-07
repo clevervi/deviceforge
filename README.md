@@ -7,11 +7,14 @@ DeviceForge is an open-source Rust platform for discovering mobile devices, iden
 interfaces, negotiating supported protocols, collecting diagnostics, and performing bounded
 maintenance operations.
 
-> **Status: 0.1.0 — engineering foundation.** Detection, firmware inspection, ADB, fastboot, and
-> the BROM/Sahara negotiation paths are implemented. Protocol behavior is covered by automated
-> tests with simulated transports and a fake ADB server. **No physical-device validation has been
-> performed yet.** Every device-dependent operation is marked `HARDWARE_PENDING` in the
+> **Status: 0.1.0 + desktop.** Detection, firmware inspection, ADB, fastboot, and the BROM/Sahara
+> negotiation paths are implemented. Protocol behavior is covered by automated tests with
+> simulated transports and a fake ADB server. **No physical-device validation has been performed
+> yet.** Every device-dependent operation is marked `HARDWARE_PENDING` in the
 > [validation matrix](docs/validation-matrix.md).
+>
+> **DeviceForge Desktop** (Tauri 2 + React) is in `apps/desktop/`. It calls the Rust application
+> layer directly, never shells out to the CLI, and uses no sample devices or fake progress.
 
 DeviceForge is not a universal unlocking tool and does not claim universal device support. It
 exposes only operations that exist in the source and are delimited in the
@@ -49,6 +52,7 @@ Read [SECURITY.md](SECURITY.md) before reporting a vulnerability.
 | Firmware inspection | `IMPLEMENTED` | Header detection plus streaming SHA-256; no hardware required |
 | Operation security policy | `IMPLEMENTED` | Risk classes, confirmation tokens, dry-run, non-interactive refusal |
 | Sanitized evidence reports | `IMPLEMENTED` | USB/ADB state, protocol claims, redacted identifiers |
+| Desktop GUI | `IMPLEMENTED` | Tauri 2 + React; typed IPC, no sample devices, no fake progress |
 | ADB | `SIMULATED` | Local server integration, shell v2, push/pull; fake-server tests |
 | Fastboot | `SIMULATED` | Native framing, streaming download, flash/erase/reboot/OEM; mock-transport tests |
 | MediaTek BROM | `SIMULATED` | Detection and `0xa0 -> 0x5a` handshake only; **no Download Agent upload** |
@@ -83,8 +87,10 @@ crates/
   security/              Risk, confirmation, dry-run policy
   diagnostics/           Environment report and ADB property collection
   operations/            Guarded flash/erase workflows
+  application/           Use-case layer for the desktop backend (same engine as the CLI)
   testing/               Mock transport, fixtures, fake TCP server (not published)
   cli/                   `deviceforge` command-line interface
+apps/desktop/            Tauri 2 + React 19 desktop application
 data/devices.toml        Embedded device database
 docs/                    Architecture, DeviceForge Decision Records (DFDRs), protocols, matrices
 ```
@@ -97,8 +103,50 @@ More detail: [docs/architecture.md](docs/architecture.md).
 
 ---
 
+## DeviceForge Desktop
+
+DeviceForge Desktop is the primary interface for end users. It is a native Tauri window with:
+
+- Dashboard with real USB, ADB, database, device, and protocol state.
+- Devices and device details with real USB interfaces and masked serials.
+- Operations wizard with file pickers and one-use confirmation tokens for flash/erase.
+- Firmware inspection by drag-and-drop or file picker, with SHA-256 verification.
+- Live Activity jobs with real progress, phases, logs, results, and safe cancellation.
+- A close guard warns before closing during an active operation.
+- Reports with sanitized evidence export.
+- Dark/light themes and Spanish/English UI.
+- Serial numbers masked in every rendered path, including job labels.
+
+The GUI **does not execute `deviceforge.exe` as a subprocess** and does not implement protocols in
+JavaScript. It invokes typed Tauri commands backed by `crates/application` and the existing Rust
+engine. See [docs/desktop.md](docs/desktop.md) and
+[DFDR-0008](docs/decisions/DFDR-0008-desktop-application.md).
+
+Development:
+
+```bash
+cd apps/desktop
+npm install
+npm run tauri dev
+```
+
+Windows installer build:
+
+```bash
+cd apps/desktop
+npm run build
+npx tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc
+```
+
+The installer is emitted as an NSIS `.exe` under
+`apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`. The installer is
+per-user and unsigned; signing is a release prerequisite. Hardware validation remains
+`HARDWARE_PENDING`.
+
 ## Requirements
 
+- For the desktop app: the installer bundles the runtime. Node.js and Rust are needed only to build
+  from source.
 - Rust 1.85 or newer (stable).
 - **Windows:** the vendor-specific interface (fastboot, BROM, EDL) must be bound to **WinUSB**
   (for example with [Zadig](https://zadig.akeo.ie/)). ADB uses the Google ADB driver/server.
@@ -111,7 +159,7 @@ DeviceForge itself has no libusb or C dependency.
 
 ---
 
-## Build and install
+## Build and install (CLI)
 
 ```bash
 cargo build --release
@@ -292,9 +340,11 @@ results are welcome when accompanied by a reproducible procedure and sanitized l
 
 ## Roadmap
 
-- **0.1:** Rust workspace, discovery, ADB, fastboot, BROM/Sahara negotiation, security, CI.
-- **0.2:** Hardware validation, Samsung Odin research spike, MTK Download Agent research spike.
-- **0.3:** Qualcomm Firehose research spike, partition backup, TUI, richer compatibility data.
+- **0.1:** Rust workspace, discovery, ADB, fastboot, BROM/Sahara negotiation, security, CLI, CI.
+- **Desktop:** Tauri 2 + React application, shared application use-case layer, Windows installer.
+- **0.2:** Hardware validation, signed installer, Samsung Odin research spike, MTK Download Agent
+  research spike.
+- **0.3:** Qualcomm Firehose research spike, partition backup, richer compatibility data.
 - **1.0:** Stable public API, plugin boundary, signed releases, broad hardware matrix.
 
 Detailed acceptance criteria: [docs/roadmap.md](docs/roadmap.md).
@@ -309,6 +359,8 @@ Detailed acceptance criteria: [docs/roadmap.md](docs/roadmap.md).
 - [Protocol notes](docs/protocols/)
 - [Validation matrix](docs/validation-matrix.md)
 - [Compatibility matrix](docs/compatibility-matrix.md)
+- [Desktop application](docs/desktop.md)
+- [Desktop smoke test](docs/desktop-smoke-test.md)
 - [Testing strategy](docs/testing.md)
 - [Hardware evidence reports](docs/evidence.md)
 - [Building and installation](docs/building.md)
@@ -325,9 +377,11 @@ Detailed acceptance criteria: [docs/roadmap.md](docs/roadmap.md).
 
 DeviceForge is dual-licensed under **MIT OR Apache-2.0**. You may choose either license.
 
-Third-party dependencies are audited through `cargo-deny`. Reference projects used for protocol
-research (mtkclient, edl, Heimdall, libimobiledevice) are **not** linked or copied; see
-[THIRD_PARTY.md](THIRD_PARTY.md) and [DFDR-0002](docs/decisions/DFDR-0002-license-and-dependencies.md).
+Third-party dependencies are audited through `cargo-deny`. The desktop stack includes unmodified
+MPL-2.0 crates from the Tauri/webview ecosystem; no GPL or AGPL code is linked. Reference projects
+used for protocol research (mtkclient, edl, Heimdall, libimobiledevice) are **not** linked or
+copied; see [THIRD_PARTY.md](THIRD_PARTY.md) and
+[DFDR-0002](docs/decisions/DFDR-0002-license-and-dependencies.md).
 
 ---
 

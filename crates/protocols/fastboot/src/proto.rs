@@ -214,6 +214,11 @@ impl<T: ByteTransport> Fastboot<T> {
         let mut sent = 0u64;
 
         while remaining > 0 {
+            if reporter.is_cancelled() {
+                return Err(Error::Cancelled(
+                    "image upload cancelled before completion".into(),
+                ));
+            }
             let wanted = remaining.min(buffer.len() as u64) as usize;
             let read = reader.read(&mut buffer[..wanted])?;
             if read == 0 {
@@ -225,6 +230,12 @@ impl<T: ByteTransport> Fastboot<T> {
             remaining -= read as u64;
             sent += read as u64;
             reporter.progress(&Progress::new("Sending image", sent, Some(size)));
+        }
+
+        if reporter.is_cancelled() {
+            return Err(Error::Cancelled(
+                "image upload cancelled before the flash command".into(),
+            ));
         }
 
         let response = self.read_response(reporter)?;

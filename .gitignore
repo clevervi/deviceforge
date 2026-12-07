@@ -1,4 +1,5 @@
 /target
+**/target
 **/*.rs.bk
 *.log
 *.pdb
@@ -6,3 +7,6 @@
 .vscode/
 .DS_Store
 /coverage
+apps/desktop/node_modules
+apps/desktop/dist
+apps/desktop/src-tauri/gen

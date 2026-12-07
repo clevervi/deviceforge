@@ -47,6 +47,9 @@ pub(crate) fn push(
     );
 
     loop {
+        if reporter.is_cancelled() {
+            return Err(Error::Cancelled("ADB push cancelled".into()));
+        }
         let read = file.read(&mut buffer)?;
         if read == 0 {
             break;
@@ -102,6 +105,9 @@ pub(crate) fn pull(
 
     let mut downloaded = 0u64;
     loop {
+        if reporter.is_cancelled() {
+            return Err(Error::Cancelled("ADB pull cancelled".into()));
+        }
         let mut id = [0u8; 4];
         stream.read_exact(&mut id)?;
         match &id {

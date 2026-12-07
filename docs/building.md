@@ -4,8 +4,12 @@
 
 - Rust 1.85 or newer, stable.
 - Git.
-- No libusb, C compiler, or SDK is required by DeviceForge itself.
+- No libusb, C compiler, or SDK is required by the CLI itself.
+- For the desktop app: Node.js 20+ (24 LTS recommended), npm, and the Tauri 2 system prerequisites.
+  Windows needs WebView2 (preinstalled on Windows 10 1803+/11) and an MSVC linker, or `cargo-xwin`.
 - Optional: official `adb` for ADB commands.
+
+End users do not need Rust, Node.js, or Cargo; they use the installer.
 
 Install Rust with <https://rustup.rs/>. Both MSVC and GNU toolchains on Windows can build the
 project if their standard linker is installed.
@@ -95,7 +99,49 @@ cargo audit
 cargo install cargo-deny cargo-audit --locked
 ```
 
-## Release build
+## Desktop development
+
+```bash
+cd apps/desktop
+npm install
+npm run check
+npm run build
+npm run tauri dev
+```
+
+The Tauri crate is intentionally excluded from the root Cargo workspace because it has platform
+webview dependencies. Build it through the Tauri CLI or
+`cargo check --manifest-path apps/desktop/src-tauri/Cargo.toml`.
+
+## Windows installer
+
+If Visual Studio C++ Build Tools are installed:
+
+```bash
+cd apps/desktop
+npx tauri build
+```
+
+Without Visual Studio, Tauri supports `cargo-xwin`:
+
+```bash
+cargo install --locked cargo-xwin
+rustup target add x86_64-pc-windows-msvc
+cd apps/desktop
+npx tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc
+```
+
+`cargo-xwin` downloads the MSVC CRT and Windows SDK but still needs a COFF linker named
+`lld-link`. Install LLVM and put its `bin` directory on `PATH`, or create a user-level
+`lld-link.exe` from the `rust-lld.exe` shipped with the MSVC Rust toolchain (LLD selects the COFF
+flavor from the executable name). The build does not require administrator privileges.
+
+The NSIS installer is written under
+`apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`. The installer is
+per-user (`currentUser`) and unsigned by default. Signing is a release prerequisite for broad
+distribution.
+
+## Release build (CLI)
 
 ```bash
 cargo build --release

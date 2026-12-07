@@ -18,9 +18,11 @@ libusb). Linking or copying those implementations would constrain the project's 
 - Enforce an allowlist with `cargo-deny`.
 - Keep `Cargo.lock` in the repository for the binary.
 
-Allowed licenses include MIT, Apache-2.0 (with the LLVM exception where required), and
-Unicode-3.0. GPL, AGPL, SSPL, MPL, and unknown licenses are denied unless a new DFDR explicitly
-approves an exception.
+Allowed licenses include MIT, Apache-2.0 (with the LLVM exception where required), BSD-2/3,
+ISC, Zlib, Unicode-3.0, and MPL-2.0. MPL-2.0 is allowed for unmodified desktop/webview
+dependencies (for example HTML/CSS parsing crates pulled by Tauri); their source remains available
+and no MPL code is copied into first-party files. GPL, AGPL, SSPL, and unknown licenses remain
+denied unless a new DFDR explicitly approves an exception.
 
 ## Consequences
 

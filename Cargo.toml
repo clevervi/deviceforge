@@ -6,6 +6,7 @@ members = [
     "crates/discovery",
     "crates/security",
     "crates/diagnostics",
+    "crates/application",
     "crates/operations",
     "crates/testing",
     "crates/protocols/adb",
@@ -16,6 +17,7 @@ members = [
     "crates/protocols/apple",
     "crates/cli",
 ]
+exclude = ["apps/desktop/src-tauri"]
 
 [workspace.package]
 version = "0.1.0"

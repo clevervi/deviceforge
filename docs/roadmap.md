@@ -81,6 +81,20 @@ Status: **Automated quality complete; hardware pending**
 Acceptance criteria: at least one device per major vendor/protocol validated with sanitized
 evidence; failures documented; no status changes without evidence.
 
+## Desktop application
+
+Status: **Implemented; NSIS installer built and smoke-tested on Windows**
+
+- Tauri 2 + React 19 + TypeScript + Vite.
+- Shared `deviceforge-application` use-case layer.
+- Real dashboard, devices, device details, operations, firmware, activity, reports, settings, about.
+- Background jobs, progress events, device locks, one-use flash/erase tokens, cooperative cancel.
+- Spanish/English and dark/light themes.
+- Windows NSIS installer target.
+
+Acceptance criteria: app launches standalone, detects real devices, uses no sample data, executes
+only implemented operations, and builds an installer. Hardware validation remains separate.
+
 ## Phase 6 — Release
 
 Status: **0.1.0 prepared**

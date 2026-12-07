@@ -43,3 +43,60 @@ jobs:
 
       - name: Release build
         run: cargo build --release --workspace
+
+  desktop:
+    name: Desktop (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+
+      - name: Cache Cargo (desktop)
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/desktop/src-tauri -> target"
+
+      - name: Install frontend dependencies
+        working-directory: apps/desktop
+        run: npm ci
+
+      - name: TypeScript check
+        working-directory: apps/desktop
+        run: npm run check
+
+      - name: Frontend tests
+        working-directory: apps/desktop
+        run: npm run test
+
+      - name: Frontend dependency audit
+        working-directory: apps/desktop
+        run: npm audit --audit-level=high
+
+      - name: Frontend build
+        working-directory: apps/desktop
+        run: npm run build
+
+      - name: Desktop backend tests
+        working-directory: apps/desktop
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib
+
+      - name: Desktop formatting
+        working-directory: apps/desktop
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+
+      - name: Desktop Clippy
+        working-directory: apps/desktop
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+
+      - name: Tauri compile and bundle check
+        working-directory: apps/desktop
+        run: npx tauri build --no-bundle

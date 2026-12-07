@@ -1,0 +1,30 @@
+[package]
+name = "deviceforge-application"
+description = "Reusable application services for DeviceForge clients"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+deviceforge-core = { version = "0.1.0", path = "../core" }
+deviceforge-discovery = { version = "0.1.0", path = "../discovery" }
+deviceforge-diagnostics = { version = "0.1.0", path = "../diagnostics" }
+deviceforge-operations = { version = "0.1.0", path = "../operations" }
+deviceforge-security = { version = "0.1.0", path = "../security" }
+deviceforge-transports = { version = "0.1.0", path = "../transports" }
+deviceforge-adb = { version = "0.1.0", path = "../protocols/adb" }
+deviceforge-fastboot = { version = "0.1.0", path = "../protocols/fastboot" }
+deviceforge-mtk = { version = "0.1.0", path = "../protocols/mtk" }
+deviceforge-qualcomm = { version = "0.1.0", path = "../protocols/qualcomm" }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

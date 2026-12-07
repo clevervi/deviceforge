@@ -24,7 +24,7 @@ pub struct AdbDevice {
     pub transport_id: Option<String>,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize)]
 pub struct ShellOutput {
     pub stdout: String,
     pub stderr: String,

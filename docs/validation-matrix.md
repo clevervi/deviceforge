@@ -23,6 +23,8 @@ This document distinguishes implementation, simulation, and physical validation.
 | Security policy and confirmation | Implemented | `IMPLEMENTED` (unit tests) | Not applicable |
 | Flash/erase planning and dry-run | Implemented | `IMPLEMENTED` (unit tests) | Not applicable |
 | Sanitized evidence report | Implemented | `IMPLEMENTED` (redaction test + host smoke) | Not applicable |
+| Desktop frontend and IPC | Implemented | `IMPLEMENTED` (typed IPC, real USB scan, no sample devices) | `HARDWARE_PENDING` |
+| Desktop installer | Implemented | `IMPLEMENTED` (Windows NSIS install/launch/uninstall smoke test) | `HARDWARE_PENDING` |
 | ADB local-server client | Implemented | `SIMULATED` (fake ADB server) | `HARDWARE_PENDING` |
 | ADB network connect/disconnect | Implemented | `SIMULATED` (fake ADB server) | `HARDWARE_PENDING` |
 | ADB shell v2 stdout/stderr/exit code | Implemented | `SIMULATED` (fake server frames) | `HARDWARE_PENDING` |
@@ -51,7 +53,8 @@ At 0.1.0 the suite includes unit and integration tests across the workspace:
 - Qualcomm hello, request parsing, wrong command, truncation, timeout;
 - discovery database matching, overlays, generic fallback, malformed overlays;
 - security policy and dry-run behavior;
-- firmware signatures and checksum size validation.
+- firmware signatures and checksum size validation;
+- desktop job lifecycle, cancellation flags, device locks, serial masking, and formatting helpers.
 
 Run:
 

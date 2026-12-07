@@ -48,6 +48,12 @@ pub trait Reporter: Send + Sync {
 
     /// Terminates an indeterminate progress line.
     fn finish_progress(&self) {}
+
+    /// Cooperative cancellation for operations that can abort safely between
+    /// chunks (file transfers). Protocols that cannot stop safely ignore it.
+    fn is_cancelled(&self) -> bool {
+        false
+    }
 }
 
 #[derive(Debug, Default, Clone, Copy)]

@@ -13,6 +13,7 @@ DFDR is specific to DeviceForge.
 | [DFDR-0005](DFDR-0005-protocol-scope-and-validation.md) | Protocol scope and validation claims | Accepted |
 | [DFDR-0006](DFDR-0006-destructive-operation-policy.md) | Destructive operation policy | Accepted |
 | [DFDR-0007](DFDR-0007-samsung-apple-detection-only.md) | Samsung and Apple detection only in 0.1 | Accepted |
+| [DFDR-0008](DFDR-0008-desktop-application.md) | Desktop application with Tauri 2 and a shared application layer | Accepted |
 
 New DFDRs use the next number and a short imperative title. A superseding DFDR must link the one it
 replaces. Use the [template](TEMPLATE.md) as a starting point.

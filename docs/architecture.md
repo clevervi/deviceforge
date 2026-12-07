@@ -211,12 +211,39 @@ The policy cannot verify ownership. `--yes` is an explicit operator assertion an
 
 The CLI uses `anyhow` for presentation only; library crates return typed errors.
 
+## Desktop application
+
+The primary user interface is `apps/desktop`, a Tauri 2 application with a React 19 renderer. It is
+not a CLI wrapper: the Tauri backend calls `deviceforge-application` directly, and the application
+crate composes the same discovery, diagnostics, security, operations, and protocol crates used by
+the CLI.
+
+```
+React (TypeScript)
+  | typed invoke() / event listeners
+Tauri commands
+  | application jobs, one-use flash/erase tokens, per-device locks
+deviceforge-application
+  | discovery / diagnostics / operations / protocols
+Rust engine (nusb, ADB local server, fastboot, BROM, Sahara)
+```
+
+Long operations run on background threads. `JobManager` stores real status, phase, progress, logs,
+result, and error. Fastboot and ADB transfers check a cooperative cancellation flag between
+chunks. Flash and erase require a one-use token issued only after a visual confirmation dialog.
+Concurrent operations on the same device are rejected by `DeviceLocks`.
+
+The frontend receives only typed DTOs. It never opens USB devices, implements a protocol, or
+fabricates sample devices. See [desktop.md](desktop.md) and
+[DFDR-0008](decisions/DFDR-0008-desktop-application.md).
+
 ## Concurrency and runtime
 
-The 0.1 implementation is synchronous. USB transfers and ADB sockets are blocking. This keeps the
-protocol state machines simple and avoids an async runtime in a tool that performs sequential
-operations. The transport trait allows a future async or multi-device layer without changing wire
-logic.
+The Rust engine is synchronous. USB transfers and ADB sockets are blocking. This keeps the protocol
+state machines simple and avoids a runtime inside protocol code. The Tauri layer provides the
+concurrency boundary: jobs run on dedicated threads and communicate through events, so the webview
+thread never blocks on USB. The transport trait allows a future async or multi-device layer without
+changing wire logic.
 
 ## Extending the system
 
