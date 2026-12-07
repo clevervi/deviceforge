@@ -1,4 +1,4 @@
-# ADR-0004: ADB through the official local server
+# DFDR-0004: ADB through the official local server
 
 - Status: Accepted
 - Date: 2026-12-07
@@ -28,4 +28,4 @@ keys.
 - ADB commands require a running server; the error explains how to start it.
 - DeviceForge cannot perform ADB operations on a machine without the server.
 - The server protocol is tested against a scripted fake server, not physical hardware yet.
-- A future native ADB transport would be a separate ADR and must not weaken the security model.
+- A future native ADB transport would be a separate DFDR and must not weaken the security model.

@@ -1,4 +1,4 @@
-# ADR-0006: Destructive operation policy
+# DFDR-0006: Destructive operation policy
 
 - Status: Accepted
 - Date: 2026-12-07

@@ -65,7 +65,8 @@ Keep commits focused. Do not mix formatting-only changes with behavior changes.
 
 ## Adding a protocol
 
-A new protocol requires an ADR before implementation. The ADR must state:
+A new protocol requires a **DeviceForge Decision Record (DFDR)** before implementation. The DFDR
+must state:
 
 - USB IDs/interfaces and mode detection;
 - exact operations implemented and explicitly absent;
@@ -112,7 +113,7 @@ the evidence rules in [docs/validation-matrix.md](docs/validation-matrix.md).
 - [ ] The change has a focused commit history.
 - [ ] `cargo fmt`, Clippy, and tests pass.
 - [ ] New behavior has tests.
-- [ ] Docs or ADRs are updated.
+- [ ] Docs or DFDRs are updated.
 - [ ] No unimplemented capability is advertised.
 - [ ] No prohibited functionality is included.
 - [ ] No secrets or personal data are included.

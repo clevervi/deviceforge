@@ -1,4 +1,4 @@
-# ADR-0001: Rust workspace and protocol crate boundaries
+# DFDR-0001: Rust workspace and protocol crate boundaries
 
 - Status: Accepted
 - Date: 2026-12-07
@@ -26,5 +26,5 @@ crate that composes all protocol drivers.
 - Each protocol can be tested and versioned independently.
 - Build parallelism is better and dependency direction is visible.
 - There are more manifests and crates to maintain.
-- Public API changes in `core` affect every crate and require an ADR or changelog entry.
+- Public API changes in `core` affect every crate and require a DFDR or changelog entry.
 - The CLI cannot accidentally call a private protocol detail; it must use the public session API.

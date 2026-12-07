@@ -85,7 +85,7 @@ crates/
   testing/               Mock transport, fixtures, fake TCP server (not published)
   cli/                   `deviceforge` command-line interface
 data/devices.toml        Embedded device database
-docs/                    Architecture, ADRs, protocol notes, matrices, roadmap
+docs/                    Architecture, DeviceForge Decision Records (DFDRs), protocols, matrices
 ```
 
 Protocol wire logic is written against the `ByteTransport` trait, so it can be tested with an
@@ -175,7 +175,7 @@ deviceforge adb reboot bootloader
 - Multiple devices: pass `--serial <SERIAL>`.
 - The client honors `ANDROID_ADB_SERVER_ADDRESS` and `ANDROID_ADB_SERVER_PORT`.
 - DeviceForge deliberately does **not** reimplement ADB RSA authentication. The local server owns
-  keys and pairing state. See [ADR-0004](docs/adr/0004-adb-local-server.md).
+  keys and pairing state. See [DFDR-0004](docs/decisions/DFDR-0004-adb-local-server.md).
 
 ---
 
@@ -303,7 +303,7 @@ Detailed acceptance criteria: [docs/roadmap.md](docs/roadmap.md).
 
 - [Architecture](docs/architecture.md)
 - [Technology evaluation](docs/research/technology-evaluation.md)
-- [ADRs](docs/adr/)
+- [DeviceForge Decision Records (DFDRs)](docs/decisions/)
 - [Protocol notes](docs/protocols/)
 - [Validation matrix](docs/validation-matrix.md)
 - [Compatibility matrix](docs/compatibility-matrix.md)
@@ -324,7 +324,7 @@ DeviceForge is dual-licensed under **MIT OR Apache-2.0**. You may choose either 
 
 Third-party dependencies are audited through `cargo-deny`. Reference projects used for protocol
 research (mtkclient, edl, Heimdall, libimobiledevice) are **not** linked or copied; see
-[THIRD_PARTY.md](THIRD_PARTY.md) and [ADR-0002](docs/adr/0002-license-and-dependencies.md).
+[THIRD_PARTY.md](THIRD_PARTY.md) and [DFDR-0002](docs/decisions/DFDR-0002-license-and-dependencies.md).
 
 ---
 

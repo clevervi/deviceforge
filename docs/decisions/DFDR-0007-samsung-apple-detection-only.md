@@ -1,4 +1,4 @@
-# ADR-0007: Samsung and Apple detection only in 0.1
+# DFDR-0007: Samsung and Apple detection only in 0.1
 
 - Status: Accepted
 - Date: 2026-12-07
@@ -28,6 +28,6 @@ In 0.1:
 ## Consequences
 
 - The project is honest about incomplete vendor coverage.
-- Adding Odin or restore requires a new ADR, a hardware validation plan, and a security review.
+- Adding Odin or restore requires a new DFDR, a hardware validation plan, and a security review.
 - Users needing those operations must use vendor-approved tools.
 - No Apple anti-theft or activation functionality is present or planned.

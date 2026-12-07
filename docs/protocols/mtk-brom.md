@@ -56,7 +56,7 @@ kept accessible in the session type for a future DA layer, but no such layer exi
 2. `detect` identifies `0e8d:0003`.
 3. `mtk handshake` returns `0x5a`.
 4. Record chipset, cable/port, OS, and sanitized output.
-5. Stop before any DA or write experiment unless a separate ADR and recovery plan exist.
+5. Stop before any DA or write experiment unless a separate DFDR and recovery plan exist.
 
 ## References
 

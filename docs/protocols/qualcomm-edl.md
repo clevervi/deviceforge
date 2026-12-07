@@ -72,7 +72,7 @@ sending it.
 2. `detect` identifies `05c6:9008`.
 3. `edl hello` reports version, mode, and request without sending data.
 4. Record chipset, model, OS, driver, and sanitized output.
-5. Do not upload Firehose without a separate ADR and recovery plan.
+5. Do not upload Firehose without a separate DFDR and recovery plan.
 
 ## References
 

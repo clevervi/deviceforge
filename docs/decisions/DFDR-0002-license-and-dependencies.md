@@ -1,4 +1,4 @@
-# ADR-0002: MIT OR Apache-2.0 and dependency policy
+# DFDR-0002: MIT OR Apache-2.0 and dependency policy
 
 - Status: Accepted
 - Date: 2026-12-07
@@ -19,7 +19,7 @@ libusb). Linking or copying those implementations would constrain the project's 
 - Keep `Cargo.lock` in the repository for the binary.
 
 Allowed licenses include MIT, Apache-2.0 (with the LLVM exception where required), and
-Unicode-3.0. GPL, AGPL, SSPL, MPL, and unknown licenses are denied unless a new ADR explicitly
+Unicode-3.0. GPL, AGPL, SSPL, MPL, and unknown licenses are denied unless a new DFDR explicitly
 approves an exception.
 
 ## Consequences

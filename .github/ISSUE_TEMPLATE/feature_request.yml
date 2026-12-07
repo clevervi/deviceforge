@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Protocol additions require an ADR, tests, and a hardware validation plan.
+        Protocol additions require a DeviceForge Decision Record (DFDR), tests, and a hardware validation plan.
         FRP/Activation Lock bypass, IMEI modification, and license circumvention are out of scope.
   - type: textarea
     id: problem

@@ -12,7 +12,7 @@
 - [ ] `cargo clippy --workspace --all-targets -- -D warnings`
 - [ ] `cargo test --workspace`
 - [ ] New behavior has tests
-- [ ] Docs/ADRs updated
+- [ ] Docs/DFDRs updated
 - [ ] No unimplemented capability is advertised
 - [ ] No hardware validation is claimed without evidence
 

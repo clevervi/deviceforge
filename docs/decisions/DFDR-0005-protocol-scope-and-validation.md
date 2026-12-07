@@ -1,4 +1,4 @@
-# ADR-0005: Protocol scope and validation claims
+# DFDR-0005: Protocol scope and validation claims
 
 - Status: Accepted
 - Date: 2026-12-07
@@ -25,7 +25,7 @@ Rules:
 - Detection must not open or claim an interface.
 - Unimplemented layers (MTK Download Agent, Qualcomm Firehose, Odin flashing, Apple restore) must
   not appear as capabilities or CLI commands.
-- A new protocol requires an ADR, tests, registry entry, documentation, and matrix updates.
+- A new protocol requires a DFDR, tests, registry entry, documentation, and matrix updates.
 
 ## Consequences
 

@@ -22,7 +22,8 @@ the project uses Semantic Versioning.
 - Risk-based security policy, exact confirmation tokens, `--yes`, and `--dry-run`.
 - CLI commands: detect, protocols, doctor, db, adb, fastboot, firmware, mtk, edl.
 - Mock transport, fixtures, scripted TCP server, and integration tests.
-- Documentation: architecture, ADRs, protocol notes, validation and compatibility matrices,
+- Documentation: architecture, DeviceForge Decision Records (DFDRs), protocol notes, validation and
+  compatibility matrices,
   roadmap, build and testing guides, publishing guide.
 - GitHub Actions for formatting, Clippy, tests, release builds, RustSec audit, and license policy.
 

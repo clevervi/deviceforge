@@ -48,7 +48,7 @@ deviceforge protocols
 
 ## Future work
 
-An Odin implementation requires a new ADR covering protocol research, firmware formats, safety
+An Odin implementation requires a new DFDR covering protocol research, firmware formats, safety
 interlocks, hardware validation, and legal/security review.
 
 ## References

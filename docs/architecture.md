@@ -141,7 +141,7 @@ to `127.0.0.1:5037` (configurable), speaks the host protocol, and implements:
 - `reboot:<target>`.
 
 This avoids duplicating RSA key management and preserves compatibility with the user's existing
-authorized devices. It is a deliberate trade-off documented in ADR-0004.
+authorized devices. It is a deliberate trade-off documented in DFDR-0004.
 
 ## Fastboot boundary
 
@@ -222,7 +222,8 @@ logic.
 
 To add a protocol:
 
-1. Write an ADR describing scope, interface IDs, known deviations, and validation plan.
+1. Write a DeviceForge Decision Record (DFDR) describing scope, interface IDs, known deviations,
+   and validation plan.
 2. Create `crates/protocols/<name>` with a generic wire layer over `ByteTransport`.
 3. Add a `ProtocolDriver` with metadata and descriptor-only `probe`.
 4. Add mock-transport tests, including timeout and disconnect cases.
@@ -232,4 +233,4 @@ To add a protocol:
 8. Update the validation and compatibility matrices.
 9. Do not mark hardware validation until a physical test is recorded.
 
-See [ADR-0005](adr/0005-protocol-scope-and-validation.md) for the non-negotiable rules.
+See [DFDR-0005](decisions/DFDR-0005-protocol-scope-and-validation.md) for the non-negotiable rules.

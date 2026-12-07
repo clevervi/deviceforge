@@ -9,7 +9,7 @@ Status: **Complete**
 
 - Language, USB backend, and license evaluation.
 - Protocol research and boundary decisions.
-- ADR-0001 through ADR-0007.
+- DFDR-0001 through DFDR-0007.
 - Validation model and roadmap.
 
 Acceptance criteria: decision record exists for every foundational choice; no protocol is claimed
@@ -54,7 +54,7 @@ Acceptance criteria: handshake and hello tests cover success, wrong bytes, trunc
 no write operation is exposed.
 
 Next: hardware validation with a BROM device and an EDL device; then design a DA/Firehose layer
-behind a new ADR.
+behind a new DFDR.
 
 ## Phase 4 — Samsung and Apple
 
@@ -97,7 +97,7 @@ limitations in release notes.
 2. Physical validation of BROM handshake and EDL hello.
 3. Improve USB detection on Windows across composite devices.
 4. Add partition backup/restore only after storage and authorization design.
-5. Research Odin, DA, and Firehose behind separate ADRs and security reviews.
+5. Research Odin, DA, and Firehose behind separate DFDRs and security reviews.
 
 ## Non-goals
 

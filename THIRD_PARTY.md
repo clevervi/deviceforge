@@ -36,7 +36,7 @@ binaries from them are incorporated:
 | libimobiledevice / idevicerestore | LGPL-2.1 | Apple protocol research reference |
 | AOSP adb / fastboot | Apache-2.0 | Public protocol specification |
 
-If a future change links or copies any of these, it requires a license review and an ADR before
+If a future change links or copies any of these, it requires a license review and a DFDR before
 merge.
 
 ## Tooling

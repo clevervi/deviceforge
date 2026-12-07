@@ -1,4 +1,4 @@
-# ADR-0003: Pure-Rust USB with nusb
+# DFDR-0003: Pure-Rust USB with nusb
 
 - Status: Accepted
 - Date: 2026-12-07
