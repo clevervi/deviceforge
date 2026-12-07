@@ -139,7 +139,7 @@ flavor from the executable name). The build does not require administrator privi
 The NSIS installer is written under
 `apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`. The installer is
 per-user (`currentUser`) and unsigned by default. Signing is a release prerequisite for broad
-distribution.
+distribution; see [signing.md](signing.md).
 
 ## Release build (CLI)
 
