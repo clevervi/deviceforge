@@ -10,9 +10,13 @@ use crate::device::{DeviceDescriptor, ServiceMode};
 pub enum ProtocolId {
     Adb,
     Fastboot,
+    #[serde(rename = "mtk-brom")]
     MtkBrom,
+    #[serde(rename = "qualcomm-edl")]
     QualcommEdl,
+    #[serde(rename = "samsung-odin")]
     SamsungOdin,
+    #[serde(rename = "apple-recovery")]
     AppleRecovery,
 }
 
@@ -207,5 +211,22 @@ mod tests {
         assert_eq!(ProtocolId::Adb.as_str(), "adb");
         assert_eq!(ProtocolId::MtkBrom.as_str(), "mtk-brom");
         assert_eq!(ProtocolId::QualcommEdl.as_str(), "qualcomm-edl");
+    }
+
+    #[test]
+    fn protocol_ids_serialize_like_their_stable_names() {
+        for id in [
+            ProtocolId::Adb,
+            ProtocolId::Fastboot,
+            ProtocolId::MtkBrom,
+            ProtocolId::QualcommEdl,
+            ProtocolId::SamsungOdin,
+            ProtocolId::AppleRecovery,
+        ] {
+            assert_eq!(
+                serde_json::to_value(id).unwrap(),
+                serde_json::Value::String(id.as_str().into())
+            );
+        }
     }
 }
