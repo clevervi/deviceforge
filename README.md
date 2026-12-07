@@ -47,7 +47,7 @@ Read [SECURITY.md](SECURITY.md) before reporting a vulnerability.
 
 | Area | Status | Notes |
 |---|---|---|
-| USB discovery and device database | `IMPLEMENTED` | Device model, 28 vendors / 74 rules, overlays, generic interface fallback |
+| USB discovery and device database | `IMPLEMENTED` | Mobile device model, 28 vendors / 74 rules, overlays, generic interface fallback; host PC hardware excluded |
 | Protocol probing | `IMPLEMENTED` | Fastboot, ADB, MediaTek BROM/preloader, Qualcomm EDL, Samsung Download, Apple DFU/recovery |
 | Firmware inspection | `IMPLEMENTED` | Header detection plus streaming SHA-256; no hardware required |
 | Operation security policy | `IMPLEMENTED` | Risk classes, confirmation tokens, dry-run, non-interactive refusal |
@@ -107,7 +107,9 @@ More detail: [docs/architecture.md](docs/architecture.md).
 
 DeviceForge Desktop is the primary interface for end users. It is a native Tauri window with:
 
-- Dashboard with real USB, ADB, database, device, and protocol state.
+- Dashboard with real USB, ADB, database, device, and protocol state. Only devices that match the
+  mobile device database or a compiled protocol are shown; PC webcams, hubs, card readers, and
+  Bluetooth adapters are filtered out.
 - Devices and device details with real USB interfaces and masked serials.
 - Operations wizard with file pickers and one-use confirmation tokens for flash/erase.
 - Firmware inspection by drag-and-drop or file picker, with SHA-256 verification.
@@ -204,6 +206,10 @@ BUS:ADDR    USB ID     MODES       PROFILE                           PRODUCT    
 If an Android device exposes the standard ADB or fastboot interface but its commercial model is
 not in the database, DeviceForge uses a generic profile. Add the model to the database without
 recompiling — see [docs/device-database.md](docs/device-database.md).
+
+`detect` is mobile-focused. Host hardware such as webcams, card readers, hubs, and Bluetooth
+adapters is filtered out; only devices with a device-database profile or a compiled protocol match
+are listed.
 
 ---
 

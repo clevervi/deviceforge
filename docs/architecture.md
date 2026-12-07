@@ -129,6 +129,11 @@ The database is additive: unknown Android devices still get a generic profile if
 standard ADB or fastboot interface. The database improves naming and mode metadata; it is not a
 gatekeeper for discovery.
 
+Product views (desktop, CLI `detect`, evidence) filter `DiscoveredDevice` to entries with a
+database profile or at least one compiled protocol match. This keeps host hardware such as
+webcams, card readers, hubs, and Bluetooth adapters out of the mobile-device UI. The raw USB scan is
+still used by diagnostics to report transport failures.
+
 ## ADB boundary
 
 ADB authentication is intentionally delegated to the official local server. DeviceForge connects

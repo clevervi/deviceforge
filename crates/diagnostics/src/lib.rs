@@ -145,7 +145,7 @@ pub fn collect_evidence(database: &DeviceDatabase, config_dir: &Path) -> Result<
 
     let usb_devices = discovered
         .into_iter()
-        .filter(|device| device.profile.is_some() || !device.protocols.is_empty())
+        .filter(deviceforge_discovery::DiscoveredDevice::is_relevant)
         .map(|device| UsbEvidence {
             location: device.usb.location(),
             vendor_id: device.usb.vendor_id,

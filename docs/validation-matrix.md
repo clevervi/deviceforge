@@ -23,7 +23,7 @@ This document distinguishes implementation, simulation, and physical validation.
 | Security policy and confirmation | Implemented | `IMPLEMENTED` (unit tests) | Not applicable |
 | Flash/erase planning and dry-run | Implemented | `IMPLEMENTED` (unit tests) | Not applicable |
 | Sanitized evidence report | Implemented | `IMPLEMENTED` (redaction test + host smoke) | Not applicable |
-| Desktop frontend and IPC | Implemented | `IMPLEMENTED` (typed IPC, real USB scan, no sample devices) | `HARDWARE_PENDING` |
+| Desktop frontend and IPC | Implemented | `IMPLEMENTED` (typed IPC, real USB scan filtered to mobile devices, no sample devices) | `HARDWARE_PENDING` |
 | Desktop installer | Implemented | `IMPLEMENTED` (Windows NSIS install/launch/uninstall smoke test) | `HARDWARE_PENDING` |
 | ADB local-server client | Implemented | `SIMULATED` (fake ADB server) | `HARDWARE_PENDING` |
 | ADB network connect/disconnect | Implemented | `SIMULATED` (fake ADB server) | `HARDWARE_PENDING` |

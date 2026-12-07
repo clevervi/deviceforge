@@ -13,6 +13,18 @@ pub struct DiscoveredDevice {
     pub modes: Vec<ServiceMode>,
 }
 
+impl DiscoveredDevice {
+    /// Whether this device is relevant to DeviceForge.
+    ///
+    /// Host hardware such as webcams, card readers, hubs, and Bluetooth
+    /// adapters matches neither the mobile device database nor a compiled
+    /// protocol and is excluded from the product UI and the CLI listing.
+    #[must_use]
+    pub fn is_relevant(&self) -> bool {
+        self.profile.is_some() || !self.protocols.is_empty()
+    }
+}
+
 /// Combines USB descriptors, the device database, and protocol probes.
 pub struct DiscoveryService<'a> {
     database: &'a DeviceDatabase,
@@ -28,6 +40,15 @@ impl<'a> DiscoveryService<'a> {
     pub fn scan(&self) -> Result<Vec<DiscoveredDevice>> {
         let devices = deviceforge_transports::scan()?;
         Ok(discover(self.database, self.registry, devices))
+    }
+
+    /// Scans USB and keeps only devices relevant to DeviceForge.
+    pub fn scan_relevant(&self) -> Result<Vec<DiscoveredDevice>> {
+        Ok(self
+            .scan()?
+            .into_iter()
+            .filter(DiscoveredDevice::is_relevant)
+            .collect())
     }
 }
 
@@ -104,5 +125,19 @@ mod tests {
             devices[0].profile.as_ref().unwrap().profile_id,
             "generic-fastboot"
         );
+        assert!(devices[0].is_relevant());
+    }
+
+    #[test]
+    fn host_hardware_without_profile_or_protocol_is_not_relevant() {
+        use deviceforge_testing::interface;
+
+        let database = DeviceDatabase::builtin().unwrap();
+        let registry = default_registry();
+        let webcam = deviceforge_testing::device(0x13d3, 0x56e6, vec![interface(0x0e, 0x01, 0x00)]);
+        let devices = discover(&database, &registry, vec![webcam]);
+        assert!(devices[0].profile.is_none());
+        assert!(devices[0].protocols.is_empty());
+        assert!(!devices[0].is_relevant());
     }
 }

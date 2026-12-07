@@ -114,8 +114,14 @@ export function DashboardPage() {
           {system?.usb_error ? (
             <StatusPill tone="danger">{system.usb_error}</StatusPill>
           ) : (
-            <StatusPill tone={usbCount ? "success" : "warning"}>
-              {usbCount ? t("common.ready") : t("common.unavailable")}
+            <StatusPill
+              tone={
+                usbCount === null || usbCount === undefined ? "warning" : "success"
+              }
+            >
+              {usbCount === null || usbCount === undefined
+                ? t("common.unavailable")
+                : t("common.ready")}
             </StatusPill>
           )}
         </Card>

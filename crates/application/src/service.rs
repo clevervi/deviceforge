@@ -55,14 +55,19 @@ impl ApplicationService {
     }
 
     pub fn devices(&self) -> Result<Vec<DeviceSummary>> {
-        Ok(self.discover()?.iter().map(summary_from).collect())
+        Ok(self
+            .discover()?
+            .iter()
+            .filter(|device| device.is_relevant())
+            .map(summary_from)
+            .collect())
     }
 
     pub fn device_details(&self, id: &str) -> Result<DeviceDetails> {
         let discovered = self.discover()?;
         let device = discovered
             .iter()
-            .find(|device| device.usb.location() == id)
+            .find(|device| device.usb.location() == id && device.is_relevant())
             .ok_or_else(|| Error::NotFound(format!("device {id} is no longer connected")))?;
 
         Ok(DeviceDetails {
@@ -93,7 +98,8 @@ impl ApplicationService {
 
     pub fn dashboard(&self) -> Result<DashboardData> {
         let devices = self.devices()?;
-        let system = doctor(&self.database, &self.config_dir);
+        let mut system = doctor(&self.database, &self.config_dir);
+        system.usb_devices = Some(devices.len());
         let adb_devices = self.adb_devices().unwrap_or_default();
 
         Ok(DashboardData {
@@ -104,9 +110,17 @@ impl ApplicationService {
         })
     }
 
+    /// Environment report with the USB count restricted to devices relevant to
+    /// DeviceForge. Host hardware is still inspected by the raw diagnostics
+    /// crate for transport failure reporting, but it is not presented as a
+    /// mobile device.
     #[must_use]
     pub fn doctor(&self) -> SystemReport {
-        doctor(&self.database, &self.config_dir)
+        let mut report = doctor(&self.database, &self.config_dir);
+        if let Ok(devices) = self.devices() {
+            report.usb_devices = Some(devices.len());
+        }
+        report
     }
 
     pub fn evidence(&self, output: &Path) -> Result<()> {

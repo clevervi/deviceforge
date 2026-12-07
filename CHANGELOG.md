@@ -20,6 +20,8 @@ the project uses Semantic Versioning.
 - Windows NSIS installer target, application icon, dark/light theme, and Spanish/English i18n.
 - Serial masking in cards, tables, job labels, and confirmation dialogs; USB and ADB live-change
   watcher; Vitest and Rust job-lock tests.
+- Mobile-focused USB discovery: host PC hardware (webcams, card readers, hubs, Bluetooth adapters)
+  is filtered from the desktop dashboard, device list, operations, reports, CLI detect, and evidence.
 
 ## [0.1.0] - 2026-12-07
 

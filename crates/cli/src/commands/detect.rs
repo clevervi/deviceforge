@@ -6,7 +6,7 @@ use crate::app::App;
 use crate::output::truncate;
 
 pub fn run(app: &App) -> Result<()> {
-    let devices = DiscoveryService::new(&app.database, &app.registry).scan()?;
+    let devices = DiscoveryService::new(&app.database, &app.registry).scan_relevant()?;
 
     if app.json {
         println!("{}", serde_json::to_string_pretty(&devices)?);
@@ -14,9 +14,9 @@ pub fn run(app: &App) -> Result<()> {
     }
 
     if devices.is_empty() {
-        println!("No USB devices detected.");
+        println!("No compatible mobile devices detected.");
         println!(
-            "Check the cable, the device mode, and USB permissions. On Windows, WinUSB must be bound to vendor-specific interfaces."
+            "Connect a phone or tablet over USB, or start the ADB server. Host hardware (webcams, card readers, hubs, Bluetooth) is ignored."
         );
         return Ok(());
     }
@@ -67,7 +67,7 @@ pub fn run(app: &App) -> Result<()> {
         );
     }
 
-    println!("\n{} USB device(s) detected.", devices.len());
+    println!("\n{} compatible mobile device(s) detected.", devices.len());
     println!("Run `deviceforge protocols` to inspect capability and validation status.");
 
     if let Ok(client) = AdbClient::connect() {

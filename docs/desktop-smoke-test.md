@@ -21,7 +21,8 @@ No Android device was connected; every phone-dependent flow remains `HARDWARE_PE
 |---|---|---|
 | Installer runs without administrator | Pass | Exit code 0; Start Menu shortcut created |
 | Installed executable launches | Pass | Window titled `DeviceForge`; no console window |
-| Dashboard uses real USB discovery | Pass | Three host USB devices listed (webcam, card reader, generic USB device); no sample phones |
+| Dashboard uses real USB discovery | Pass | Host webcam, card reader, and generic USB device excluded; zero compatible mobile devices shown |
+| Host PC hardware excluded | Pass | Webcam, card reader, and generic USB device were not rendered as devices |
 | Empty device states | Pass | ADB list explicit when the server is stopped |
 | Devices page | Pass | Real VID/PID, masked serials, interface counts |
 | Device details | Pass | Real interface descriptors, protocols empty state, masked serial |

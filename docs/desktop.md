@@ -25,8 +25,8 @@ crates/application/    Reusable use-case layer used by the desktop backend
 
 `deviceforge-application` composes the existing engine:
 
-- `list devices` and `device details` from real USB discovery;
-- dashboard system/ADB/database/protocol state;
+- `list devices` and `device details` from real USB discovery, filtered to mobile-relevant devices;
+- dashboard system/ADB/database/protocol state with a mobile-relevant USB count;
 - firmware inspection and SHA-256 verification;
 - sanitized evidence export;
 - ADB operations through the official local server;
@@ -55,7 +55,7 @@ Queries:
 |---|---|
 | `get_app_version` | Application version |
 | `get_dashboard` | System, USB, ADB, protocols, devices |
-| `scan_devices` | USB devices |
+| `scan_devices` | Compatible mobile devices |
 | `get_device_details` | Interfaces and protocols for one device |
 | `list_protocols` | Compiled protocol metadata |
 | `get_doctor` | Environment diagnostics |
@@ -118,6 +118,11 @@ The application never creates sample devices, fake percentages, fake results, or
 unimplemented operations. Empty states are explicit. Unimplemented protocols show a
 detection-only message. Serial numbers are masked in cards, tables, job labels, and confirmation
 dialogs; raw values stay inside the Rust boundary and the values required for an explicit action.
+
+USB discovery is real, but product views are intentionally scoped: a device is shown only when it
+matches the mobile device database or a compiled protocol probe (ADB, fastboot, MediaTek BROM,
+Qualcomm EDL, Samsung Download, or Apple DFU/recovery). Webcams, card readers, hubs, Bluetooth
+adapters, and other host PC hardware are not presented as devices.
 
 ## Build and installer
 
