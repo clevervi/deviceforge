@@ -145,6 +145,8 @@ export function OperationsPage() {
   const selectedDevice = source === "adb" ? selectedAdb : selectedUsb;
   const serial = source === "adb" ? adbSerial : selectedUsb?.serial ?? null;
   const noDevices = devices.length === 0 && adbDevices.length === 0;
+  const mtpCandidate =
+    source === "usb" && selectedUsb?.modes.includes("mtp") === true;
 
   const chooseImage = async () => {
     const result = await open({
@@ -465,6 +467,12 @@ export function OperationsPage() {
                 title={t("devices.adbEmpty")}
                 body={t("devices.adbEmptyBody")}
               />
+            ) : mtpCandidate ? (
+              <EmptyState
+                icon={<Smartphone size={24} />}
+                title={t("operations.mtpTitle")}
+                body={t("operations.mtpBody")}
+              />
             ) : operations.length === 0 ? (
               <EmptyState
                 icon={<ShieldAlert size={24} />}
@@ -550,11 +558,13 @@ export function OperationsPage() {
             <p className="muted">
               {source === "adb"
                 ? t("operations.adbHint")
-                : protocol === "fastboot"
-                  ? t("operations.usbRiskHint")
-                  : protocol === "mtk-brom" || protocol === "qualcomm-edl"
-                    ? t("operations.negotiationHint")
-                    : t("operations.protocolHint")}
+                : mtpCandidate
+                  ? t("operations.mtpRisk")
+                  : protocol === "fastboot"
+                    ? t("operations.usbRiskHint")
+                    : protocol === "mtk-brom" || protocol === "qualcomm-edl"
+                      ? t("operations.negotiationHint")
+                      : t("operations.protocolHint")}
             </p>
             <div className="info-strip vertical">
               <span>{t("operations.riskFlash")}</span>

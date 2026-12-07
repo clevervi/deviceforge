@@ -130,6 +130,10 @@ matches the mobile device database or a compiled protocol probe (ADB, fastboot, 
 Qualcomm EDL, Samsung Download, or Apple DFU/recovery). Webcams, card readers, hubs, Bluetooth
 adapters, and other host PC hardware are not presented as devices.
 
+A phone in standard MTP/PTP mode from a known mobile vendor is shown as an MTP-only candidate with
+instructions to enable USB debugging. It is detection-only and cannot execute operations in that
+mode.
+
 ## Build and installer
 
 Development:

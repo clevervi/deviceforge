@@ -7,6 +7,7 @@ export type ServiceMode =
   | "preloader"
   | "dfu"
   | "recovery"
+  | "mtp"
   | "diagnostic"
   | "unknown";
 

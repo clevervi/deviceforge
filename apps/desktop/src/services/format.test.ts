@@ -4,6 +4,7 @@ import {
   formatBytes,
   formatElapsed,
   maskSerial,
+  modeLabel,
   platformLabel,
 } from "./format";
 
@@ -38,5 +39,6 @@ describe("device labels", () => {
     expect(platformLabel("android")).toBe("Android");
     expect(platformLabel("apple")).toBe("Apple");
     expect(platformLabel(null)).toBe("—");
+    expect(modeLabel("mtp")).toBe("MTP");
   });
 });

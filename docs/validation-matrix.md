@@ -25,6 +25,7 @@ This document distinguishes implementation, simulation, and physical validation.
 | Sanitized evidence report | Implemented | `IMPLEMENTED` (redaction test + host smoke) | Not applicable |
 | Desktop frontend and IPC | Implemented | `IMPLEMENTED` (typed IPC, real USB scan filtered to mobile devices, no sample devices) | `HARDWARE_PENDING` |
 | Desktop installer | Implemented | `IMPLEMENTED` (Windows NSIS install/launch/uninstall smoke test) | `HARDWARE_PENDING` |
+| MTP/PTP mobile candidate | Implemented | `SIMULATED` (known-vendor descriptor test) | `HARDWARE_PENDING` |
 | ADB local-server client | Implemented | `SIMULATED` (fake ADB server) | `HARDWARE_PENDING` |
 | ADB network connect/disconnect | Implemented | `SIMULATED` (fake ADB server) | `HARDWARE_PENDING` |
 | ADB shell v2 stdout/stderr/exit code | Implemented | `SIMULATED` (fake server frames) | `HARDWARE_PENDING` |

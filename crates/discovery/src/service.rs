@@ -64,6 +64,7 @@ pub fn discover(
         .map(|usb| {
             let profile = database
                 .match_device(&usb)
+                .or_else(|| database.mtp_candidate(&usb))
                 .or_else(|| DeviceDatabase::generic_match(&usb));
             let protocols = registry.probe_all(&usb);
             let modes = merge_modes(&usb, profile.as_ref(), &protocols);
