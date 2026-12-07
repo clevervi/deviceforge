@@ -1,0 +1,13 @@
+# Default owner for the repository.
+* @clevervi
+
+# Security-sensitive and public-contract areas.
+/crates/core/ @clevervi
+/crates/security/ @clevervi
+/crates/application/ @clevervi
+/crates/protocols/ @clevervi
+/apps/desktop/ @clevervi
+/.github/ @clevervi
+/docs/decisions/ @clevervi
+/GOVERNANCE.md @clevervi
+/SECURITY.md @clevervi

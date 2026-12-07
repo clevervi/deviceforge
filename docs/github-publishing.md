@@ -64,13 +64,24 @@ The release workflow runs on `v*` tags and attaches the platform binaries to a G
 
 ## Branch protection
 
-Enable for `main`:
+`main` requires a pull request before merging. Required checks:
 
-- require a pull request before merging;
-- require the CI workflow to pass;
-- require conversation resolution;
-- disallow force pushes and deletion;
-- optionally require linear history.
+- CI: `ubuntu-latest`, `windows-latest`, `macos-latest`, `Desktop (Windows)`
+- Security: `RustSec audit`, `License and dependency policy`, `Desktop license policy`
+
+Also require conversation resolution, disallow force pushes and deletion, and apply the rules to
+administrators. Required approvals are zero so the sole maintainer can merge their own green PRs;
+CODEOWNERS is advisory until a second maintainer joins.
+
+## Release checklist
+
+1. Update `CHANGELOG.md` and the version in the workspace, desktop package, and Tauri config.
+2. Open a release PR; wait for CI and Security on the merge commit.
+3. Tag the release from the merged `main` commit: `git tag -a vX.Y.Z -m "DeviceForge X.Y.Z"`.
+4. Push the tag and verify the release workflow assets: CLI archives and the Windows NSIS installer.
+5. Record pending hardware validation, unsigned-installer status, and known limitations in the
+   release notes.
+6. Do not describe a `HARDWARE_PENDING` path as hardware-validated.
 
 ## Actions permissions
 

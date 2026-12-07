@@ -11,10 +11,13 @@
 - [ ] `cargo fmt --all -- --check`
 - [ ] `cargo clippy --workspace --all-targets -- -D warnings`
 - [ ] `cargo test --workspace`
+- [ ] Desktop: `npm run check`, `npm run test`, `npm run build`
+- [ ] Desktop: `cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml --all-targets -- -D warnings`
 - [ ] New behavior has tests
 - [ ] Docs/DFDRs updated
 - [ ] No unimplemented capability is advertised
-- [ ] No hardware validation is claimed without evidence
+- [ ] No hardware validation is claimed without sanitized evidence
+- [ ] Hardware-dependent change links a Hardware validation report issue
 
 ## Security and privacy
 
